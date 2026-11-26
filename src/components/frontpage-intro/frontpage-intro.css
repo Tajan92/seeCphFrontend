@@ -18,9 +18,9 @@
 .image-box::after{
     content: "";
     position: absolute;
-    inset: auto 0 0 0;          
-    height: 70%;                
-    background: linear-gradient(to bottom, transparent, #0A0A0A);
+    inset: auto 0 0 0;
+    height: 70%;
+    background: linear-gradient(to bottom, transparent, var(--color-bg));
     pointer-events: none;
 }
 
@@ -28,8 +28,8 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  height: calc(100vh - 120.5px);
-  height: calc(100dvh - 120.5px);
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
   object-fit: cover;
   object-position: center;
 }
@@ -58,8 +58,8 @@
 h2{
     margin: 0;
     margin-bottom: 10px;
-    color: #FFF;
-    font: 500 17px Inter, sans-serif;
+    color: var(--color-light);
+    font: 500 17px var(--font-body);
     font-size: 56px;
     font-style: normal;
     line-height: 0.96;
@@ -72,7 +72,7 @@ h1{
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #5C5A60;
+    color: var(--color-muted-dark);
     margin-left: 15px;
 }
 
@@ -81,9 +81,9 @@ h1{
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  background: #F4F2EE;
-  color: #141216;
-  border-radius: 20px;
+  background: var(--color-light);
+  color: var(--color-bg);
+  border-radius: var(--radius-md);
   padding: 8px;
   z-index: 1;
   width: 100%;
@@ -92,7 +92,7 @@ h1{
 .text-box{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;   
+    gap: 16px;
 }
 
 .input-box{
@@ -103,27 +103,27 @@ h1{
 }
 
 #category-input {
-    padding: 8px 40px 8px 16px;  
+    padding: 8px 40px 8px 16px;
     background: transparent;
-    border: 1px solid #F4F2EE;
- 
+    border: 1px solid var(--color-light);
 }
 
 #category-input:focus {
   outline: none;
-  border: 1px solid #A1A1A1;
-  border-radius: 999px;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-pill);
 }
 
 #category-input::placeholder {
-  color: #a1a1a1;
-  opacity: 1; 
+  color: var(--color-muted);
+  opacity: 1;
 }
 
 #category-input:focus::placeholder {
   opacity: 0;
 }
 
+/* %23a1a1a1 = --color-muted */
 #category-input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
@@ -140,9 +140,21 @@ h1{
     margin-left: 0;
     border: 0;
     background-color: transparent;
-    font: 500 17px Inter, sans-serif;
-    color: #141216;
-    cursor: pointer; 
+    font: 500 17px var(--font-body);
+    color: var(--color-bg);
+    cursor: pointer;
+}
+
+.select-box[type="date"]::-webkit-calendar-picker-indicator {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    filter: invert(1);
+
+}
+
+.select-box[type="date"] {
+    color-scheme: dark;
 }
 
 .explore-btn{
@@ -150,22 +162,21 @@ h1{
     width: 40%;
     height: 80px;
 
-    color: #FFF;
-    background: #0A0A0A;
+    color: var(--color-light);
+    background: var(--color-bg);
     text-align: center;
 
     border: 0;
-    font: 500 17px Inter, sans-serif;
+    font: 500 17px var(--font-body);
     font-size: 24px;
     font-style: normal;
     font-weight: 400;
     letter-spacing: 0.64px;
     text-transform: uppercase;
     cursor: pointer;
-    border-radius: 15px;
-
+    border-radius: var(--radius-sm);
 }
 
 .explore-btn:hover{
-    border: 2px solid #A1A1A1;
+    border: 2px solid var(--color-muted);
 }

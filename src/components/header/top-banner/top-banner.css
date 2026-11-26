@@ -1,14 +1,14 @@
 .top-banner{
-    background: #C8A2FF;
-    color: #141216;
-    font-family: 'Saira Condensed', sans-serif;
+    background: var(--color-purple);
+    color: var(--color-bg);
+    font-family: var(--font-display);
     font-weight: 600;
     font-size: 10px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     overflow: hidden;
     white-space: nowrap;
-    border-radius: 5px;
+    border-radius: var(--radius-xs);
     margin: 5px;
 }
 
@@ -22,8 +22,8 @@
 }
 
 .top-banner-links{
-    color: #141216;
-    font-family: Inter;
+    color: var(--color-bg);
+    font-family: var(--font-body);
     font-size: 10px;
     font-style: normal;
     font-weight: 700;
@@ -33,5 +33,4 @@
 .top-banner-links:hover{
     text-shadow: 0 0 8px rgba(40, 0, 39, 0.4);
     cursor: pointer;
-
 }

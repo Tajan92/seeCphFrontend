@@ -7,7 +7,7 @@
     top: 0;
     z-index: 100;
     width: 100%;
-    background: #0a0a0a;
+    background: var(--color-bg);
 }
 
 nav{
@@ -18,8 +18,8 @@ nav{
 
     width: 100%;
     padding: 1rem 5%;
-    background: rgba(10, 10, 10, 0.90);
-    border-bottom: 2px solid #161616;
+    background: var(--color-bg-glass);
+    border-bottom: 2px solid var(--color-border-subtle);
 }
 
 .header-left{
@@ -30,12 +30,12 @@ nav{
 }
 
 .logo-svg {
-  color: #A1A1A1;
+  color: var(--color-muted);
   transition: color 0.2s ease;
 }
 
 .header-left:hover .logo-svg {
-  color: #ffffff;
+  color: var(--color-light);
 }
 
 .logo-bg-layer {
@@ -67,22 +67,22 @@ nav{
 }
 .search-input {
     text-align: center;
-    padding: 8px 40px 8px 16px;  
-    border-radius: 999px;
-    border: 1.5px solid #333;
+    padding: 8px 40px 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-border-strong);
     background: transparent;
-    color: white;
+    color: var(--color-light);
 }
 
 .search-input:focus {
-  outline: none;               
-  border-color: #A1A1A1;      
+  outline: none;
+  border-color: var(--color-muted);
 }
-.search:focus-within .search-icon { 
-    color: white; 
+.search:focus-within .search-icon {
+    color: var(--color-light);
 }
 .search-input::placeholder {
-  color: #A1A1A1;
+  color: var(--color-muted);
   transition: opacity 0.2s;
 }
 
@@ -90,6 +90,7 @@ nav{
   opacity: 0;
 }
 
+/* Note: colors inside the data: URL can't use variables — %23C8A2FF is --color-accent */
 .search-input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
@@ -104,18 +105,18 @@ nav{
     right: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: #A1A1A1;
+    color: var(--color-muted);
     pointer-events: none;
 }
 
 .header-links{
     text-decoration: none;
 
-    color: #A1A1A1;
+    color: var(--color-muted);
     text-align: center;
     -webkit-text-stroke-width: 0.5px;
-    -webkit-text-stroke-color: #000;
-    font-family: "DM Sans";
+    -webkit-text-stroke-color: var(--color-bg);
+    font-family: var(--font-nav);
     font-size: 18px;
     font-style: normal;
     font-weight: 800;
@@ -123,5 +124,5 @@ nav{
 }
 
 .header-links:hover{
-    color: hsl(0, 0%, 100%);
+    color: var(--color-light);
 }

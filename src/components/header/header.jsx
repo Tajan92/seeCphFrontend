@@ -1,6 +1,7 @@
 import Logo from "../logo/logo";
 import './header.css'
 import TopBanner from "./top-banner/top-banner";
+import { Link } from "react-router";
 
 
 
@@ -12,9 +13,10 @@ function Header() {
             <nav>
                 <div className="header-left"><Logo/></div>
                 <div className="header-right">
-                    <a className="header-links" href="#">last call</a>
-                    <a className="header-links" href="#">find events</a>
-                    <a className="header-links" href="#">about us</a>
+                    <Link to="/find-events" className="header-links" >last call</Link>
+                    <Link to="/find-events" className="header-links" >find events</Link>
+                    <Link to="/about" className="header-links" >about</Link>
+                    <Link to="/login" className="header-links">login</Link>
                     <label className="search">
                         <input className="search-input" type="search" placeholder="Search" aria-label="Search" />
                         <svg className="search-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
