@@ -1,16 +1,28 @@
-import { useState, useEffect } from 'react'
-import Header from './components/header/header'
-import FrontpageIntro from './components/frontpage-intro/Frontpage-intro'
-import EventHighlightSlider from './components/event-highlight-slider/event-highlight-slider'
+import { BrowserRouter, Routes, Route } from "react-router";
+import Frontpage from './pages/frontpage';
+import About from './pages/about';
+import FindEvents from './pages/findEvents';
+import Layout from "./pages/layout";
+import Login from "./pages/login";
+
 import './App.css'
+
  
 function App() {
+ 
 
   return (
     <>
-      <Header />
-      <FrontpageIntro/>
-      <EventHighlightSlider/>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Frontpage />} /> 
+            <Route path="/find-events" element={<FindEvents />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/login" element={<Login />} />
+          </Route> 
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }

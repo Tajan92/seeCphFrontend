@@ -1,11 +1,37 @@
 body{
-  background: #0A0A0A;
+  background: var(--color-bg);;
 }
 
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/Inter-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+:root {
+  /* Backgrounds */
+  --color-bg: #0A0A0A;                     /* page background, dark text, button bg (also replaces #000 and #141216) */
+  --color-bg-glass: rgba(10, 10, 10, 0.9); /* see-through nav background */
+  --color-light: #F4F2EE;                  /* light surfaces + main text (also replaces #FFF / white) */
+
+  /* Borders & greys (dark → light) */
+  --color-border-subtle: #161616;          /* nav bottom line */
+  --color-border: #26262B;                 /* card borders, tag background */
+  --color-border-strong: #333333;          /* search input border */
+  --color-muted-dark: #5C5A60;             /* quiet labels */
+  --color-muted: #A1A1A1;                  /* secondary text, icons */
+
+  /* Accent */
+  --color-purple: #C8A2FF;                 /* lilac: tags, clear button */
+
+  /* Fonts */
+  --font-body: Inter, sans-serif;
+  --font-display: 'Saira Condensed', sans-serif;
+  --font-nav: "DM Sans", sans-serif;
+
+  /* Corners */
+  --radius-pill: 999px;
+  --radius-lg: 25px;
+  --radius-md: 20px;
+  --radius-sm: 15px;
+  --radius-xs: 5px;
+
+
+  /* Layout */
+  --header-height: 120.5px;
+
 }
