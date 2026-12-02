@@ -5,7 +5,6 @@ function EventHighlightSmall({ color, event }) {
 
     const monthText = new Date(2000, month - 1).toLocaleString("da-DK", { month: "long" });
     const time = event.startTime.slice(0, 5);
-    console.log(event);
     return ( 
         <div className="highlight-box-small" style={{ background: `linear-gradient(to right, #0A0A0A , ${color})`, color: color , "--accent": color}}>
             <div className="highlight-box-small-info">

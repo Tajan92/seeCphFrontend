@@ -3,6 +3,10 @@
     min-height: calc(100vh - var(--header-height));
     min-height: calc(100dvh - var(--header-height));
     align-content: center;
+    position: sticky;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    top: var(--header-height);
 }
 
 .slider-box{
