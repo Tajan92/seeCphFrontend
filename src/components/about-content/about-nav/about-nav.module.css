@@ -1,0 +1,8 @@
+.aboutNav {
+    position: sticky;
+    top: var(--header-height);
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}

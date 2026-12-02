@@ -1,0 +1,105 @@
+section{
+    margin-bottom: 20px;
+}
+
+h2, h3 {
+    margin-left: 20px;
+}
+
+h2{
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+h3{
+    margin-top: 10px;
+    color: var(--color-light);
+    font-size: 22px;
+}
+
+p{
+    color: var(--color-muted);
+    font-size: 18px;
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+li{
+       color: var(--color-muted);
+ 
+}
+
+.link{
+    text-decoration: none;
+    color: var(--color-purple);
+}
+
+.story ol {
+    color: var(--color-muted);
+    font-size: 18px;
+    margin: 0 30px 1rem;
+    padding-left: 1.2rem;
+}
+
+.ourstoryimg{
+    float: left;
+    margin: 0 24px 12px 0;
+    width: 100%;
+    max-width: 360px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.organizerimg{
+    float: right;
+    margin: 0 24px 12px 0;
+    width: 100%;
+    max-width: 280px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border); 
+}
+
+.howbox{
+    clear: both;
+    background: var(--color-bg);
+    border: 1px solid var(--color-purple);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    margin-right: 20px;
+    margin-left: 20px;
+}
+
+.howbox h2, .howbox h3{
+    color: var(--color-purple);
+}
+
+.faqItem {
+    margin: 0 30px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+}
+
+.faqItem summary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-light);
+}
+
+.faqItem[open] summary {
+    color: var(--color-purple);
+    margin-bottom: 8px;
+}
+
+.faqItem p {
+    margin: 0;
+}
+
+body {
+    font-family: var(--font-body);
+}
+
+button, input, select, summary {
+    font: inherit;
+}
