@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react'
+import facade from '../../apiFacade';
 
 function LoggedIn( { loggedIn }) {
   const [dataFromServer, setDataFromServer] = useState("Loading...")
 
-  useEffect(() => { /*TODO*/}, [])
-
+    useEffect(() => { 
+      facade.fetchData().then(data=> setDataFromServer(data));
+    }, [])
+    console.log(dataFromServer);
   return (
     <div>
       <h2>Data Received from server</h2>
