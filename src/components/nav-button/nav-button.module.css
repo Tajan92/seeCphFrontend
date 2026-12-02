@@ -1,0 +1,21 @@
+.navbuttons{
+    border-bottom: 1px solid var(--color-border-strong);
+    color: var(--color-muted);
+    background: transparent;
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    width: 90%;
+    height: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    cursor: pointer;
+}
+
+.navbuttons:hover{
+    color: var(--color-light);
+    border-bottom: 1px solid var(--color-light);
+}
