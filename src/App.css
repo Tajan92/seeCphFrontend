@@ -35,3 +35,17 @@ body{
   --header-height: 120.5px;
 
 }
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--header-height); 
+}
+
+footer {
+    scroll-snap-align: end;
+}
+
+section[id] {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+}
