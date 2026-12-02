@@ -7,7 +7,7 @@ export function fetchData(url, callback, method = 'GET', body, token) {
     const options = { method, headers };
     if (body) options.body = JSON.stringify(body);
 
-    fetch(url, options)
+    return fetch(url, options)
         .then(res => {
             if (!res.ok) {
                 // Turn HTTP errors into a rejected promise with status + body
@@ -25,5 +25,6 @@ export function fetchData(url, callback, method = 'GET', body, token) {
             } else {
                 console.log('Network error');
             }
+            throw err;
         });
 }

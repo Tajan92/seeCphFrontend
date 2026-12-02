@@ -90,7 +90,6 @@ nav{
   opacity: 0;
 }
 
-/* Note: colors inside the data: URL can't use variables — %23C8A2FF is --color-accent */
 .search-input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
@@ -126,3 +125,4 @@ nav{
 .header-links:hover{
     color: var(--color-light);
 }
+

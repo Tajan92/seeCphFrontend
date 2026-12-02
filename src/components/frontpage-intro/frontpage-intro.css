@@ -8,6 +8,7 @@
 
 .frontpage-intro{
     position: relative;
+    scroll-snap-align: start;
 }
 
 .image-box {

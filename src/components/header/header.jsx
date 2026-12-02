@@ -2,11 +2,10 @@ import Logo from "../logo/logo";
 import './header.css'
 import TopBanner from "./top-banner/top-banner";
 import { Link } from "react-router";
-
-
-
+import LoginMaster from "../login/loginMaster";
 
 function Header() {
+
     return (  
         <div className="header-box">
             <TopBanner/>
@@ -16,7 +15,9 @@ function Header() {
                     <Link to="/find-events" className="header-links" >last call</Link>
                     <Link to="/find-events" className="header-links" >find events</Link>
                     <Link to="/about" className="header-links" >about</Link>
-                    <Link to="/login" className="header-links">login</Link>
+
+                        <LoginMaster />
+                    
                     <label className="search">
                         <input className="search-input" type="search" placeholder="Search" aria-label="Search" />
                         <svg className="search-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none">

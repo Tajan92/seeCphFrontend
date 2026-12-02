@@ -3,8 +3,7 @@ import Frontpage from './pages/frontpage';
 import About from './pages/about';
 import FindEvents from './pages/findEvents';
 import Layout from "./pages/layout";
-import Login from "./pages/login";
-
+import Register from "./pages/register";
 import './App.css'
 
  
@@ -18,9 +17,9 @@ function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Frontpage />} /> 
             <Route path="/find-events" element={<FindEvents />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/login" element={<Login />} />
-          </Route> 
+            <Route path="/about" element={<About />}/>
+            <Route path="/register" element={<Register />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </>
