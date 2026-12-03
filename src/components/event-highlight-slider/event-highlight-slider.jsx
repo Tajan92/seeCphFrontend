@@ -1,7 +1,6 @@
 import { useState, useEffect, useEffectEvent } from "react";
 import EventHighlightLarge from "../event-highlight-large/eventHighlightLarge";
 import EventHighlightSmall from "../event-highlight-small/eventHighlightSmall";
-
 import { fetchData } from "../../util/fetch";
 import './event-highlight-slider.css'
 
@@ -10,7 +9,7 @@ function EventHighlightSlider() {
     const [allHighlightedEvents, setAllHighlightedEvents] = useState([])
     const total = allHighlightedEvents.length;
     useEffect(() => {
-    fetchData("https://seecph.theisrud.dk/api/v1/events/highlights", data => setAllHighlightedEvents(data), "GET");
+    fetchData(`/events/highlights`, data => setAllHighlightedEvents(data), "GET");
     }, []);
 
     const onTick = useEffectEvent(() => {

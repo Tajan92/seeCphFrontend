@@ -23,10 +23,10 @@ const logout = () => {
 }
 
 const login = (email, password) => { 
-    const URL = "https://seecph.theisrud.dk/api/v1/login";
+    const URL = "/login";
     return fetchData(URL, data => setToken(data.token), "POST", {email: email, password: password})
 }
- 
+
 
 
 const facade = {
