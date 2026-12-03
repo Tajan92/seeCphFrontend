@@ -8,14 +8,14 @@ function FrontpageIntro() {
     const [activeCategories, setActiveCategories] = useState([]);
     const [activeAreas, setActiveAreas] = useState([]);
 
-    const minDate = new Date().toLocaleDateString("sv-SE");   // "2026-11-25"
+    const minDate = new Date().toLocaleDateString("sv-SE");
     const nextYear = new Date();
     nextYear.setMonth(nextYear.getMonth() + 18);
     const maxDate = nextYear.toLocaleDateString("sv-SE"); 
 
     useEffect(() => {
-        fetchData("https://seecph.theisrud.dk/api/v1/events/active-categories", (data) => setActiveCategories(data), "GET")
-        fetchData("https://seecph.theisrud.dk/api/v1/events/areas", (data) => setActiveAreas(data), "GET");
+        fetchData("/events/active-categories", (data) => setActiveCategories(data), "GET")
+        fetchData("/events/areas", (data) => setActiveAreas(data), "GET");
     }, []);
 
     return ( 
