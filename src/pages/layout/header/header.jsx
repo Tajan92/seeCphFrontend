@@ -1,8 +1,8 @@
-import Logo from "../logo/logo";
+import Logo from "../../../components/logo/logo";
 import './header.css'
 import TopBanner from "./top-banner/top-banner";
 import { Link } from "react-router";
-import LoginMaster from "../login/loginMaster";
+import LoginMaster from "../../../features/login/loginMaster";
 
 function Header() {
 

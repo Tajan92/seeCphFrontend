@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
-import Footer from "../components/footer/footer";
-import Header from "../components/header/header";
+import Footer from "./footer/footer";
+import Header from "./header/header";
 
 function Layout() {
     return ( 

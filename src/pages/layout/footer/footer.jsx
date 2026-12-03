@@ -1,5 +1,5 @@
 import styles from "./footer.module.css"
-import Logo from "../logo/logo";
+import Logo from "../../../components/logo/logo";
 import { Link } from "react-router";
 
 function Footer() {

@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Frontpage from './pages/frontpage';
 import About from './pages/about';
 import FindEvents from './pages/findEvents';
-import Layout from "./pages/layout";
+import Layout from "./pages/layout/layout";
 import Register from "./pages/register";
 import './App.css'
 

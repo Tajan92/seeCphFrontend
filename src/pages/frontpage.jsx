@@ -1,5 +1,5 @@
-import FrontpageIntro from '../components/frontpage-intro/Frontpage-intro'
-import EventHighlightSlider from '../components/event-highlight-slider/event-highlight-slider'
+import FrontpageIntro from '../features/frontpage-intro/Frontpage-intro'
+import EventHighlightSlider from '../features/eventHighlight/event-highlight-slider/event-highlight-slider'
 
 function Frontpage() {
     return ( 
