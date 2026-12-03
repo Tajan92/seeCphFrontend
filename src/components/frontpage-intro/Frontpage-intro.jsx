@@ -1,4 +1,4 @@
-import nyhavn from '../../assets/nyhavn.svg';
+import nyhavn from '../../assets/nyhavn.webp';
 import './frontpage-intro.css'
 import { fetchData } from '../../util/fetch';
 import { useState, useEffect } from 'react';
@@ -21,7 +21,7 @@ function FrontpageIntro() {
     return ( 
         <div className='frontpage-intro'>
             <div className='image-box'>
-                <img className='nyhavn-img' src={nyhavn} alt="Nyhavn"></img>
+                <img className='nyhavn-img' src={nyhavn} alt="Nyhavn" fetchPriority="high"></img>
             </div>
             <div className='welcome-box'>
                 <div className='welcome-text'>

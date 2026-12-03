@@ -1,6 +1,6 @@
 import styles from "./info-sections.module.css"
 import { Link } from "react-router";
-import img from "../../../../assets/event-plan.png"
+import img from "../../../../assets/event-plan.webp"
 
 function Organizers() {
     return ( 
@@ -32,7 +32,7 @@ function Organizers() {
                     publish events whenever you want.
                 </li>
             </ol>
-                <img className={styles.organizerimg} src={img} alt="Event" />
+                <img className={styles.organizerimg} src={img} alt="Event" loading="lazy"/>
                 <h3>Why we approve organizers</h3>
 
             <p>

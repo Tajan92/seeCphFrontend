@@ -1,5 +1,5 @@
 import styles from "./info-sections.module.css"
-import img from "../../../../assets/kbh-kort-night.png"
+import img from "../../../../assets/kbh-kort-night.webp"
 
 function OurStory() {
     return ( 
@@ -16,7 +16,7 @@ function OurStory() {
                 on lamp posts, and the good ones are easy to miss.
             </p>
             
-            <p><img className={styles.ourstoryimg} src={img} alt="Event" />
+            <p><img className={styles.ourstoryimg} src={img} alt="Event" loading="lazy"/>
                 We felt that ourselves. Too often we heard about a great event
                 the day after it happened. So we asked a simple question: what
                 if there was one place to see what's going on in Copenhagen?
