@@ -1,9 +1,9 @@
 import NavButton from "../../nav-button/nav-button";
-import styles from "./about-nav.module.css";
+import '../../../App.css'
 
 function AboutNav() {
     return ( 
-        <nav className={styles.aboutNav} aria-label="About sections">
+        <nav className="secondaryNav" aria-label="About sections">
             <NavButton innertext={"Our story"} link={"#our-story"} />
             <NavButton innertext={"How it works?"} link={"#how"}/>
             <NavButton innertext={"Organizers"} link={"#organizers"}/>

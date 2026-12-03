@@ -1,0 +1,32 @@
+import Arrow from "../../arrow/arrow";
+import styles from "../event-box-small.module.css";
+
+function EventCard({ event, showDescription }) {
+    const [, month, day] = event.startDate.split("-");
+    const monthText = new Date(2000, month - 1).toLocaleString("en-GB", { month: "short" });
+    
+    return ( 
+        <>
+            <div className={styles.eventBox}>
+            <div className={styles.imagebox}>
+                <span>{event.category}</span>
+                <img src={event.primaryImageUrl} alt="" />
+            </div>
+            <div className={styles.infoBox}>
+                <div className={styles.box1}>
+                    <h2 className={styles.day}>{Number(day)}</h2>
+                    <h3 className={styles.month}>{monthText}</h3>
+                </div>
+                <div className={styles.box2}>
+                    <h5 className={styles.title}>{event.title}</h5>
+                    <h5 className={styles.textBold}>{event.address}</h5>
+                    <h5 className={styles.text}>{event.area} {event.startTime.slice(0, 5)}</h5>
+                </div>
+            </div>
+            <Arrow name={styles.turn} click={showDescription} />
+        </div>
+        </>
+     );
+}
+
+export default EventCard;

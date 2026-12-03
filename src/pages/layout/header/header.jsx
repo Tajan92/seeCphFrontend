@@ -12,7 +12,7 @@ function Header() {
             <nav>
                 <div className="header-left"><Logo/></div>
                 <div className="header-right">
-                    <Link to="/find-events" className="header-links" >last call</Link>
+                    <Link to="/last-call" className="header-links" >last call</Link>
                     <Link to="/find-events" className="header-links" >find events</Link>
                     <Link to="/about" className="header-links" >about</Link>
 

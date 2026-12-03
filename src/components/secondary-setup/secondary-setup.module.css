@@ -2,7 +2,7 @@
     display: grid;
     grid-template-columns: 2fr 7fr 2fr;
     width: 100%;
-    min-height: calc(100dvh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height) - var(--footer-height));
 }
 
 .box1{

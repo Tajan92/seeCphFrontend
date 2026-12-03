@@ -17,6 +17,8 @@ body{
 
   /* Accent */
   --color-purple: #C8A2FF;                 /* lilac: tags, clear button */
+  --color-red: #800020;
+  --color-light-red: #AA4A44;
 
   /* Fonts */
   --font-body: Inter, sans-serif;
@@ -33,6 +35,7 @@ body{
 
   /* Layout */
   --header-height: 120.5px;
+  --footer-height: 310px;
 
 }
 
@@ -41,11 +44,19 @@ html {
     scroll-snap-type: y proximity;
     scroll-padding-top: var(--header-height); 
 }
-
-footer {
-    scroll-snap-align: end;
+header{
+     scroll-snap-align: end;
 }
 
 section[id] {
     scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.secondaryNav {
+    position: sticky;
+    top: var(--header-height);
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }

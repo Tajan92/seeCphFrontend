@@ -4,12 +4,11 @@ import About from './pages/about';
 import FindEvents from './pages/findEvents';
 import Layout from "./pages/layout/layout";
 import Register from "./pages/register";
+import LastCall from "./pages/last-call";
 import './App.css'
 
  
 function App() {
- 
-
   return (
     <>
       <BrowserRouter>
@@ -19,6 +18,7 @@ function App() {
             <Route path="/find-events" element={<FindEvents />} />
             <Route path="/about" element={<About />}/>
             <Route path="/register" element={<Register />} />
+            <Route path="/last-call" element={<LastCall />} />
           </Route>
         </Routes>
       </BrowserRouter>
