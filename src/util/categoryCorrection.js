@@ -1,5 +1,6 @@
 function categoryCorrection(category) {
-   return category.replace("_", " ");
+    category.replace("_"," ");
+    return category.replace("_", " ");
 }
 
 export default categoryCorrection;
