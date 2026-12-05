@@ -13,7 +13,7 @@ function LastCall() {
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
  
-    const url = `${chosenUrl}&pageSize=32&page=${page}`;
+    const url = `${chosenUrl}&pageSize=24&page=${page}`;
     useEffect(() => {
                  
 
