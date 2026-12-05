@@ -1,15 +1,15 @@
 import Arrow from "../../arrow/arrow";
 import styles from "../event-box-small.module.css";
+import categoryCorrection from "../../../util/categoryCorrection";
 
 function EventCard({ event, showDescription }) {
     const [, month, day] = event.startDate.split("-");
     const monthText = new Date(2000, month - 1).toLocaleString("en-GB", { month: "short" });
-    
     return ( 
         <>
             <div className={styles.eventBox}>
             <div className={styles.imagebox}>
-                <span>{event.category}</span>
+                <span>{categoryCorrection(event.category)}</span>
                 <img src={event.primaryImageUrl} alt="" />
             </div>
             <div className={styles.infoBox}>

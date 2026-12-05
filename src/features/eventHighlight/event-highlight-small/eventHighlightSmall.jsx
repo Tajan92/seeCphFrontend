@@ -1,4 +1,5 @@
 import "./event-highlight-small.css"
+import categoryCorrection from "../../../util/categoryCorrection";
 
 function EventHighlightSmall({ color, event }) {
     const [year, month, day] = event.startDate.split("-");
@@ -15,7 +16,7 @@ function EventHighlightSmall({ color, event }) {
                 <h6 className="highlight-box-small-size-4">{event.city}</h6>
                 <h6 className="highlight-box-small-size-4">{time}</h6>
             </div>
-            <h3 className="highlight-box-small-category">{event.category}</h3>
+            <h3 className="highlight-box-small-category">{categoryCorrection(event.category)}</h3>
             <img className="highlight-box-small-img" src={event.primaryImageUrl}></img>
             
         </div>

@@ -1,0 +1,35 @@
+.shiftBox{
+    height: 80px;
+}
+
+.shiftBoxRight{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+.skipBtn{
+    width: 150px;
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-border-strong);
+    background: transparent;
+    color: var(--color-light);
+    cursor: pointer;
+}
+
+.skipBtn:hover{
+    border: 1.5px solid var(--color-light);
+}
+
+.page{
+    width: 150px;
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-light);
+}

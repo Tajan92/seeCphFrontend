@@ -6,17 +6,25 @@ import { fetchData } from "../util/fetch";
 
 function LastCall() {
 
-    const [chosenUrl, setChosenUrl] = useState("");
-    const [lastCallEvents, setLastCallEvents] = useState([])
-    
-    useEffect(() => {
-            if (!chosenUrl) return;
-            fetchData(chosenUrl, data => setLastCallEvents(data), "GET");
-        }, [chosenUrl]);
-    
+    const today = new Date().toLocaleDateString("sv-SE");
+
+    const [chosenUrl, setChosenUrl] = useState(`/events?startDate=${today}&endDate=${today}`);
+    const [events, setEvents] = useState([])
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(0);
+ 
+    const url = `${chosenUrl}&pageSize=30&page=${page}`;
+  useEffect(() => {
+    fetchData(url,data => {setEvents(data.content);if (data.totalPages) setTotalPages(data.totalPages);},"GET").catch(() => {});}, [chosenUrl, page]);
+
+    const changeFilter = (newUrl) => {
+        setChosenUrl(newUrl);
+        setPage(1);
+    };
+
     return ( 
         <>
-            <SecondarySetup box1={<LastCallLeft setUrl={setChosenUrl} />} box2={<LastCallRight lastCallEvents={lastCallEvents} />} />
+            <SecondarySetup box1={<LastCallLeft setUrl={changeFilter} page={page} />} box2={<LastCallRight lastCallEvents={events} page={page} setPage={setPage} totalPages={totalPages} />} />
         </>
      );
 }

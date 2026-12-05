@@ -1,5 +1,6 @@
 import './event-highlight-large.css'
 import Arrow from '../../../components/arrow/arrow';
+import categoryCorrection from '../../../util/categoryCorrection';
 
 function EventHighlightLarge({ event }) {
      const [year, month, day] = event.startDate.split("-");
@@ -9,7 +10,7 @@ function EventHighlightLarge({ event }) {
     return ( 
         <div className="event-highlight-box">
             <img className='event-img' src={event.primaryImageUrl} alt="Nyhavn"></img>
-            <h3 className="event-category">{event.category}</h3>
+            <h3 className="event-category">{categoryCorrection(event.category)}</h3>
             <div className='event-info-box'>
                 <div className='event-info-1'>
                     <h6 className="highlight-box-small-size-1">{day} </h6>

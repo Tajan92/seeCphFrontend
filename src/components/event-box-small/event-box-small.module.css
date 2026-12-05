@@ -35,7 +35,6 @@
     overflow-y: auto; 
     flex: 1;               /* takes the space left under the title */
     min-height: 0;         /* allows it to be smaller than its content */
-    overflow-y: auto; 
 }
 
 .eventBox:hover {
@@ -76,6 +75,7 @@
     gap: 14px;
     align-items: flex-start;
     padding: 0 10px;
+    
 }
 
 .box1 {
@@ -89,6 +89,9 @@
 
 .box2 {
     min-width: 0;
+    max-height: 100px;
+    overflow: hidden;
+    overflow-y: auto;
 }
 
 .day,
