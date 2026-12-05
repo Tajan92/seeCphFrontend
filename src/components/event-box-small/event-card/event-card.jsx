@@ -14,7 +14,7 @@ function EventCard({ event, showDescription }) {
             </div>
             <div className={styles.infoBox}>
                 <div className={styles.box1}>
-                    <h2 className={styles.day}>{Number(day)}</h2>
+                    <h2 className={styles.day}>{day}</h2>
                     <h3 className={styles.month}>{monthText}</h3>
                 </div>
                 <div className={styles.box2}>

@@ -10,25 +10,31 @@
     padding: 7px 7px 16px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+    
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.eventBox{
     background: linear-gradient(
         to bottom,
         var(--accent) 0%,
         color-mix(in srgb, var(--accent) 35%, var(--color-bg)) 28%,
         var(--color-bg) 62%
     );
-    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.eventBox{
-
-}
 
 .turned{
+    background: var(--color-purple);
     aspect-ratio: 1 / 1;
+    overflow: hidden;
 }
 
 .turnedInfo{
     aspect-ratio: 1 / 1;
+    overflow-y: auto; 
+    flex: 1;               /* takes the space left under the title */
+    min-height: 0;         /* allows it to be smaller than its content */
     overflow-y: auto; 
 }
 
@@ -96,6 +102,7 @@
 .day {
     font-size: 34px;
     font-weight: 700;
+    color: var(--color-purple);
 }
 
 .month {
@@ -104,6 +111,7 @@
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: var(--color-purple);
 }
 
 .title {
@@ -127,18 +135,18 @@
     margin: 0;
     padding: 10px;
     font-size: 16px;
-    color: var(--color-light);
+    color: var(--color-border);
 }
 
 .url{
-    color: var(--color-purple);
+    color: var(--color-red);
     overflow-wrap: anywhere;
 }
 
 .urlBox{
+    box-sizing: border-box;
     width: 100%;
     padding: 10px;
-    margin-bottom: 10px;
 }
 
 .textBold,
@@ -180,4 +188,34 @@
     .eventBox:hover {
         transform: none;
     }
+}
+
+@keyframes flip-in {
+    from {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0);
+    }
+}
+
+@keyframes flip-in-left {
+    from {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(90deg);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0);
+    }
+}
+
+.turned {
+    animation: flip-in 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);       
+}
+
+.eventBox {
+    animation: flip-in-left 0.65s cubic-bezier(0.4, 0.2, 0.2, 1); 
 }
