@@ -1,7 +1,6 @@
 import styles from "./page-shift.module.css";
 
 function PageShift({page, setPage, totalPages}) {
-console.log(totalPages)
     const next = () => setPage(page >= totalPages ? 1 : page + 1);
     const previous = () => setPage(page <= 1 ? totalPages : page - 1);
 
@@ -16,4 +15,4 @@ console.log(totalPages)
      );
 }
 
-export default PageShift  ;
+export default PageShift;

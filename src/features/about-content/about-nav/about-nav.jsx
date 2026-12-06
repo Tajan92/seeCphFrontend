@@ -1,4 +1,4 @@
-import NavButton from "../../nav-button/nav-button";
+import NavButton from "../../../components/nav-button/nav-button";
 import '../../../App.css'
 
 function AboutNav() {
