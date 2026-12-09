@@ -1,0 +1,32 @@
+.quickDate {
+  flex: 1;
+}
+
+.quickDate input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quickDate span {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border-strong, #383838);
+  color: #d4d4d4;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.quickDate input:checked + span {
+  border-color: var(--color-purple, #C8A2FF);
+  background: rgba(200, 162, 255, 0.14);
+  color: var(--color-purple, #C8A2FF);
+}
+
+.quickDate input:focus-visible + span {
+  outline: 2px solid var(--color-purple, #C8A2FF);
+  outline-offset: 2px;
+}

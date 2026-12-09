@@ -29,14 +29,14 @@ body{
   --radius-pill: 999px;
   --radius-lg: 25px;
   --radius-md: 20px;
-  --radius-sm: 15px;
+  --radius-sm: 12px;
   --radius-xs: 5px;
 
 
   /* Layout */
   --header-height: 120.5px;
   --footer-height: 310px;
-
+  color-scheme: light dark;
 }
 
 html {

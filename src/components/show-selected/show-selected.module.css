@@ -1,0 +1,13 @@
+.filterSummary {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-purple, #C8A2FF);
+}
+
+.filterHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 1.2s;
+}
+

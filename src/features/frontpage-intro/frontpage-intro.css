@@ -153,6 +153,10 @@ h1{
 
 }
 
+.select-box:focus{
+  outline: none;
+}
+
 .select-box[type="date"] {
     color-scheme: dark;
 }
