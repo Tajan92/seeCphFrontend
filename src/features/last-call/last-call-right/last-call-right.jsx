@@ -6,8 +6,7 @@ function LastCallRight({ lastCallEvents, page, setPage, totalPages }) {
 
     return (
         <>
-            <PageShift page={page} setPage={setPage} totalPages={totalPages} />
-            <div className={styles.lastCallBox}>
+             <div className={styles.lastCallBox}>
                 {lastCallEvents.map((e) => (<EventBoxSmall event={e} key={e.id}/> ))}
             </div>
             <PageShift page={page} setPage={setPage} totalPages={totalPages} />

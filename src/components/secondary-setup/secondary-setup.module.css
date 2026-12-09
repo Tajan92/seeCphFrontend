@@ -2,7 +2,7 @@
     --sidebar-width: 300px;
 
     display: grid;
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);    
     width: 100%;
     min-height: calc(100dvh - var(--header-height) - var(--footer-height));
 }

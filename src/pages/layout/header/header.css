@@ -65,7 +65,7 @@ nav{
 
 .header-links{
     text-decoration: none;
-
+    white-space: nowrap;
     color: var(--color-muted);
     text-align: center;
     -webkit-text-stroke-width: 0.5px;

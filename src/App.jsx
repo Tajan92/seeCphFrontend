@@ -5,6 +5,7 @@ import FindEvents from './pages/findEvents';
 import Layout from "./pages/layout/layout";
 import Register from "./pages/register";
 import LastCall from "./pages/last-call";
+import ScrollToTop from "./components/scroll-to-top/scroll-to-top";
 import './App.css'
 
  
@@ -12,6 +13,7 @@ function App() {
   return (
     <>
       <BrowserRouter>
+        <ScrollToTop/>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Frontpage />} /> 
