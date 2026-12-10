@@ -23,8 +23,15 @@ export function getWeek() {
     return [today(), addDays(today(), 6)];
 };
 
+export const stringToDK = (date) => {
+    if (!date) return "";
+    const [year, month, day] = date.split("-");
+    return `${day}-${month}-${year}`;
+};
+
 const addDays = (d, n) => {
     const x = new Date(d);
     x.setDate(x.getDate() + n);
     return x;                 
 };
+

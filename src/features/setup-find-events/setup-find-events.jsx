@@ -3,33 +3,41 @@ import SearchAndFilter from "../../components/search-and-filter/search-and-filte
 import FilteredEvents from "../filtered-events/filtered-event";
 import { useState, useEffect } from "react";
 import { fetchData } from "../../util/fetch";
-import { getToday, toYearMonthDay } from "../../util/dates";
 import { UrlBuilder } from "../../util/urlBuilder";
 
 function SetupFindEvents() {
-
-    const defaultUrl = "/events?"
-    const [startDate, endDate] = getToday();
-
-    const [chosenUrl, setChosenUrl] = useState(`${defaultUrl}startDate=${toYearMonthDay(startDate)}&endDate=${""}`);
-    
     const [events, setEvents] = useState([])
-    const [page, setPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(0);
 
-    // const url = `${chosenUrl}&pageSize=24&page=${page}`;
+    const [startDate, setStartDate] = useState("");
+    const [endDate, setEndDate] = useState("");
+    const [category, setCategory] = useState("");
+    const [area, setArea] = useState("");
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState("");
+    const [search, setSearch] = useState("");
+
+console.log("startDate:", startDate);
+
+    const url = UrlBuilder({ startDate, endDate, category, area, page, search });
+console.log(url);
+    const setFilter = {
+        setStartDate:   (v) => { setStartDate(v);   setPage(1); },
+        setEndDate:     (v) => { setEndDate(v);     setPage(1); },
+        setCategory:    (v) => { setCategory(v);    setPage(1); },
+        setArea:        (v) => { setArea(v);        setPage(1); },
+        search:         (v) => { setSearch(v);      setPage(1)},
+    };
+    
 
     useEffect(() => {
-        fetchData(chosenUrl,data => {setEvents(data.content);if (data.totalPages) setTotalPages(data.totalPages);},"GET").catch(() => {});}, [chosenUrl, page]);
-    
-        const changeFilter = (startDate, endDate, category, area) => {
-            setChosenUrl(() => UrlBuilder(startDate, endDate, category, area, page, 24));
-            setPage(1);
-    };
+        fetchData(url, data => { setEvents(data.content); if (data.totalPages) setTotalPages(data.totalPages); }, "GET").catch(() => { });
+    }, [url]);
+
+  
 
     return ( 
         <>
-            <SecondarySetup box1={<SearchAndFilter urlBuilder={changeFilter} />} box2={<FilteredEvents listOfEvents={events} page={page} setPage={setPage} totalPages={totalPages}/>} />
+            <SecondarySetup box1={<SearchAndFilter urlBuilder={setFilter} />} box2={<FilteredEvents listOfEvents={events} page={page} setPage={setPage} totalPages={totalPages}/>} />
         </>
      );
 };

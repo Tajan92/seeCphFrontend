@@ -1,7 +1,7 @@
 import styles from "./date-picker-small.module.css"
 import DateQuickSelect from "./date-quick-select/date-quick-select";
 import ShowSelected from "../show-selected/show-selected";
-import { getToday, getTomorrow, getWeekend, toYearMonthDay } from "../../util/dates";
+import { getToday, getTomorrow, getWeekend, stringToDK } from "../../util/dates";
 import { useState } from "react";
 
 function DatePickerSmall({urlBuilder}) {
@@ -12,13 +12,10 @@ function DatePickerSmall({urlBuilder}) {
     const [selected, setSelected] = useState("");
 
     function selectDate(period, [startDate, endDate]) {
-        setSelected(selected === period ? null : period)
-        const onOff = selected === period ? null : period;
-
-        const start = onOff === null ? "" : startDate;
-        const end = onOff === null ? "" : endDate;
-        
-        urlBuilder({ startDate: start, endDate: end })
+        const next = selected === period ? null : period;
+        setSelected(next);
+        urlBuilder.setStartDate(next ? startDate : null);
+        urlBuilder.setEndDate(next ? endDate : null);
     }
 
     return (
@@ -30,7 +27,7 @@ function DatePickerSmall({urlBuilder}) {
                         <ShowSelected text={selected} />
                     </summary>
                     <div className={styles.filterBody}>
-                        <input className={styles.dateInput} type="date" aria-label="Pick a date" min={minDate} max={maxDate} onClick={e => e.target.showPicker()} />
+                <input className={styles.dateInput} type="date" aria-label="Pick a date" min={minDate} max={maxDate} onChange={(e) => {const date = new Date(e.target.value); selectDate(stringToDK(e.target.value), [date, date]);}} onClick={(e) => e.target.showPicker()}/>
                         <fieldset className={styles.quickDates}>
                             <legend className={styles.visuallyHidden}>Quick dates</legend>
                             <DateQuickSelect text={"Today"} checked={selected === "Today"} onClick={() => selectDate("Today", getToday())} />
