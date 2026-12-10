@@ -1,6 +1,6 @@
 import { toYearMonthDay } from "./dates";
 
-export function UrlBuilder({ startDate, endDate, category, area, page, pageSize }) {
+export function UrlBuilder({ startDate, endDate, category, area, page, search }) {
     const params = new URLSearchParams();
 
     if (startDate) params.set("startDate", toYearMonthDay(startDate));
@@ -8,7 +8,9 @@ export function UrlBuilder({ startDate, endDate, category, area, page, pageSize 
     if (category) params.set("mainCategory", category);
     if (area) params.set("area", area);
     if (page) params.set("page", page);
-    if (pageSize) params.set("pageSize");
+    if (search) params.set("search", search);
+    
+    params.set("pageSize", 24);
  
     const query = params.toString();
     return query ? `/events?${query}` : "/events";
