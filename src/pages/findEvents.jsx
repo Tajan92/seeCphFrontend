@@ -1,12 +1,11 @@
-import SecondarySetup from "../components/secondary-setup/secondary-setup";
-import SearchAndFilter from "../components/search-and-filter/search-and-filter";
+import SetupFindEvents from "../features/setup-find-events/setup-find-events";
 
 function FindEvents() {
     return ( 
         <>
-            <SecondarySetup box1={<SearchAndFilter/>} />
+            <SetupFindEvents/>
         </>
      );
-}
+};
 
 export default FindEvents;

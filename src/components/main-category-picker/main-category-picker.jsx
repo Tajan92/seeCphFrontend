@@ -24,31 +24,45 @@ const CATEGORIES = [
       icon: "M5 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM10.5 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM16 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0z" },
 ];
 
-function MainCategoryPicker() {
+function MainCategoryPicker({mainCategory, setMainCategory}) {
+
+    function handleClick(value) {
+        setMainCategory(mainCategory === value ? null : value);
+    }
+    
+    const category = CATEGORIES.find((c) => c.value === mainCategory)?.label;
+
     return (
         <section className={styles.filterSection}>
             <details className={styles.filterDetails} open>
                 <summary className={styles.filterHeader}>
                     <span>Category</span>
-                    <ShowSelected text={"Music"}/>
+                    <ShowSelected text={category}/>
                 </summary>
 
                 <fieldset className={styles.categoryGrid}>
-                    <legend className={styles.visuallyHidden}>Categories</legend>
+            <legend className={styles.visuallyHidden}>Categories</legend>
 
-                    {CATEGORIES.map((category) => (
-                        <label key={category.value} className={styles.category}>
-                            <input type="checkbox" name="category" value={category.value} />
-                            <span className={styles.tile}>
-                                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                     stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d={category.icon} />
-                                </svg>
-                                <span>{category.label}</span>
-                            </span>
-                        </label>
-                    ))}
-                </fieldset>
+            {CATEGORIES.map((category) => (
+                <label key={category.value} className={styles.category}>
+                    <input
+                        type="radio"
+                        name="category"
+                        value={category.value}
+                        checked={mainCategory === category.value}
+                        onClick={() => handleClick(category.value)}
+                        onChange={() => {}}
+                    />
+                    <span className={styles.tile}>
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                            <path d={category.icon} />
+                        </svg>
+                        <span>{category.label}</span>
+                    </span>
+                </label>
+            ))}
+        </fieldset>
             </details>
         </section>
     );
