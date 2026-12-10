@@ -24,13 +24,15 @@ const CATEGORIES = [
       icon: "M5 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM10.5 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM16 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0z" },
 ];
 
-function MainCategoryPicker({mainCategory, setMainCategory}) {
+function MainCategoryPicker({mainCategory, setMainCategory, urlBuilder}) {
 
     function handleClick(value) {
         setMainCategory(mainCategory === value ? null : value);
+        urlBuilder.setMainCategory(mainCategory === value ? null : value);
     }
     
     const category = CATEGORIES.find((c) => c.value === mainCategory)?.label;
+
 
     return (
         <section className={styles.filterSection}>

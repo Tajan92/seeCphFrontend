@@ -19,18 +19,26 @@ function SearchAndFilter({ urlBuilder }) {
     }, []);
 
     useEffect(() => {
-        if (mainCategory?.length) {
-            fetchData(`/events/main-categories/${mainCategory}/categories`, (data) => setActiveCategories(data), "GET");
+        if (!mainCategory) {
+            () => setActiveCategories([]);
+            return;
         }
-    },[mainCategory])
+        fetchData(`/events/main-categories/${mainCategory}/categories`, (data) => setActiveCategories(data), "GET");
+    }, [mainCategory]);
+
+    function changeMainCategory(value) {
+        setMainCategory(value);
+        setSelectedSubCategory("");
+        urlBuilder.setCategory("");
+    }
 
     return ( 
         <div className={styles.box}>
-            <SearchInput searchInput={searchInput} setSearchInput={setSearchInput} />
+            <SearchInput urlBuilder={urlBuilder} searchInput={searchInput} setSearchInput={setSearchInput} />
             <DatePickerSmall urlBuilder={urlBuilder} />
-            <MainCategoryPicker mainCategory={mainCategory} setMainCategory={setMainCategory} />
-            {mainCategory?.length ? <ListPicker list={activeCategories} setSelected={setSelectedSubCategory} selected={selectedSubcategory} title={"Sub Category"}/> : <></>}
-            <ListPicker list={activeAreas} setSelected={setSelectedArea} selected={selectedArea} title={"Area"} />
+            <MainCategoryPicker urlBuilder={urlBuilder} mainCategory={mainCategory} setMainCategory={changeMainCategory} />
+            {mainCategory?.length ? <ListPicker list={activeCategories} setSelected={(value) => {setSelectedSubCategory(value); urlBuilder.setCategory(value);}} selected={selectedSubcategory} title={"Sub Category"}/> : <></>}
+            <ListPicker list={activeAreas} setSelected={(value) => {setSelectedArea(value); urlBuilder.setArea(value);}} selected={selectedArea} title={"Area"} />
         </div>);
 }
 

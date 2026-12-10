@@ -22,7 +22,7 @@ function ListPicker({ list,setSelected, selected, title }) {
                         <label key={data} className={styles.area}>
                             <input
                                 type="radio"
-                                name="list"
+                                name={title}
                                 value={data}
                                 checked={selected === data}
                                 onClick={() => handleClick(data)} 

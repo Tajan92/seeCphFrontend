@@ -10,30 +10,27 @@ function SetupFindEvents() {
 
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
+    const [mainCategory, setMainCategory] = useState("");
     const [category, setCategory] = useState("");
     const [area, setArea] = useState("");
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState("");
     const [search, setSearch] = useState("");
-
-console.log("startDate:", startDate);
-
-    const url = UrlBuilder({ startDate, endDate, category, area, page, search });
-console.log(url);
+    const url = UrlBuilder({ startDate, endDate, category, area, page, search, mainCategory });
+   
     const setFilter = {
         setStartDate:   (v) => { setStartDate(v);   setPage(1); },
         setEndDate:     (v) => { setEndDate(v);     setPage(1); },
         setCategory:    (v) => { setCategory(v);    setPage(1); },
         setArea:        (v) => { setArea(v);        setPage(1); },
-        search:         (v) => { setSearch(v);      setPage(1)},
+        setSearch:      (v) => { setSearch(v);      setPage(1) },
+        setMainCategory:(v) => { setMainCategory(v); setPage(1); },
     };
     
 
     useEffect(() => {
         fetchData(url, data => { setEvents(data.content); if (data.totalPages) setTotalPages(data.totalPages); }, "GET").catch(() => { });
     }, [url]);
-
-  
 
     return ( 
         <>
