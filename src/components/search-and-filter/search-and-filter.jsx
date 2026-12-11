@@ -12,7 +12,6 @@ function SearchAndFilter({ urlBuilder }) {
     const [mainCategory, setMainCategory] = useState("");
     const [selectedSubcategory, setSelectedSubCategory] = useState("");
     const [selectedArea, setSelectedArea] = useState("");
-    const [searchInput, setSearchInput] = useState("");
 
     useEffect(() => {
         fetchData("/events/areas", (data) => setActiveAreas(data), "GET");
@@ -34,7 +33,7 @@ function SearchAndFilter({ urlBuilder }) {
 
     return ( 
         <div className={styles.box}>
-            <SearchInput urlBuilder={urlBuilder} searchInput={searchInput} setSearchInput={setSearchInput} />
+            <SearchInput urlBuilder={urlBuilder} />
             <DatePickerSmall urlBuilder={urlBuilder} />
             <MainCategoryPicker urlBuilder={urlBuilder} mainCategory={mainCategory} setMainCategory={changeMainCategory} />
             {mainCategory?.length ? <ListPicker list={activeCategories} setSelected={(value) => {setSelectedSubCategory(value); urlBuilder.setCategory(value);}} selected={selectedSubcategory} title={"Sub Category"}/> : <></>}

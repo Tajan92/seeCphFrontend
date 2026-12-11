@@ -3,7 +3,7 @@ import './header.css'
 import TopBanner from "./top-banner/top-banner";
 import { Link } from "react-router";
 import LoginMaster from "../../../features/login/loginMaster";
-import SearchInput from "../../../components/search-input/search-input";
+// import SearchInput from "../../../components/search-input/search-input";
 
 function Header() {
 
@@ -17,7 +17,7 @@ function Header() {
                     <Link to="/find-events" className="header-links" >find events</Link>
                     <Link to="/about" className="header-links" >about</Link>
                     <LoginMaster />
-                    <SearchInput/>
+                    {/* <SearchInput/> */}
                 </div>
             </nav>
         </div>

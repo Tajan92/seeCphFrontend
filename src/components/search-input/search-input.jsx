@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import styles from "./search-input.module.css"
 
 function SearchInput({ urlBuilder }) {
-    const [input, setInput] = useState("");
+    const [input, setInput] = useState(null);
 
     useEffect(() => {
         const timer = setTimeout(() => urlBuilder.setSearch(input.trim()), 400);
