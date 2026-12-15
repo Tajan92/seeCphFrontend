@@ -1,22 +1,24 @@
 body{
+  max-width: 100%;
   background: var(--color-bg);;
 }
 
 :root {
   /* Backgrounds */
-  --color-bg: #0A0A0A;                     /* page background, dark text, button bg (also replaces #000 and #141216) */
-  --color-bg-glass: rgba(10, 10, 10, 0.9); /* see-through nav background */
-  --color-light: #F4F2EE;                  /* light surfaces + main text (also replaces #FFF / white) */
+  --color-bg: #0A0A0A;                    
+  --color-bg-glass: rgba(10, 10, 10, 0.9);
+  --color-light: #F4F2EE;                  
 
   /* Borders & greys (dark → light) */
-  --color-border-subtle: #161616;          /* nav bottom line */
-  --color-border: #26262B;                 /* card borders, tag background */
-  --color-border-strong: #333333;          /* search input border */
-  --color-muted-dark: #5C5A60;             /* quiet labels */
-  --color-muted: #A1A1A1;                  /* secondary text, icons */
+  --color-light-black: #0c0c0c; 
+  --color-border-subtle: #161616;       
+  --color-border: #26262B;              
+  --color-border-strong: #333333;         
+  --color-muted-dark: #5C5A60;          
+  --color-muted: #A1A1A1;                 
 
   /* Accent */
-  --color-purple: #C8A2FF;                 /* lilac: tags, clear button */
+  --color-purple: #C8A2FF;                
   --color-red: #800020;
   --color-light-red: #AA4A44;
 

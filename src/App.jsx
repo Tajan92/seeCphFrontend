@@ -5,6 +5,7 @@ import FindEvents from './pages/findEvents';
 import Layout from "./pages/layout/layout";
 import Register from "./pages/register";
 import LastCall from "./pages/last-call";
+import Admin from "./pages/admin";
 import ScrollToTop from "./components/scroll-to-top/scroll-to-top";
 import './App.css'
 
@@ -21,6 +22,7 @@ function App() {
             <Route path="/about" element={<About />}/>
             <Route path="/register" element={<Register />} />
             <Route path="/last-call" element={<LastCall />} />
+            <Route path="/admin" element={<Admin/>} />
           </Route>
         </Routes>
       </BrowserRouter>

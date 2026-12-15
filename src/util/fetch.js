@@ -16,7 +16,7 @@ export function fetchData(url, callback, method = 'GET', body, token) {
                     .catch(() => ({}))
                     .then(errBody => Promise.reject({ status: res.status, error: errBody.error }));
             }
-            if (res.status === 204) return null;   // no content
+            if (res.status === 204) return null;
             return res.json();
         })
         .then(data => callback(data))
