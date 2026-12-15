@@ -1,7 +1,8 @@
 import styles from "./event-info.module.css"
 import EventInput from "../../../components/event-input/event-input";
 import AutoCheckoutAddress from "../../adress-input/autoCheckoutAddress";
-
+import MainCategories from "../../../components/main-category/main-categories";
+import { mainCategories } from "../../../util/data/mainCategories";
 function EventInfo() {
 
     return ( 
@@ -35,7 +36,9 @@ function EventInfo() {
 
             <section className={styles.card}>
                 <h2 className={styles.cardTitle}>Category</h2>
-                
+                <div className={styles.categoryGrid}>
+                    <MainCategories mainCategories={mainCategories} handleClick={"hej"} mainCategory={"hej"} />
+                </div>
             </section>
         </>
      );

@@ -1,6 +1,6 @@
 import NavButton from "../../components/nav-button/nav-button";
 import { useState } from "react";
-import { AdminPages } from "../../util/adminPages";
+import { AdminPages } from "../../util/data/adminPages";
 
 function AdminLeft({setPage}) {
     const [selected, setSelected] = useState(AdminPages.CREATE_EVENT);

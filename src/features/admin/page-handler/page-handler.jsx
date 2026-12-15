@@ -1,6 +1,6 @@
 import CreateEvent from "../../create-event/create-event";
 import CreateAdvert from "../../create-advert/create-advert";
-import { AdminPages } from "../../../util/adminPages";
+import { AdminPages } from "../../../util/data/adminPages";
 
 function PageHandler({page}) {
 
