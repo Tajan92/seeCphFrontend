@@ -3,7 +3,7 @@ import styles from "../event-box-small.module.css";
 import categoryCorrection from "../../../util/categoryCorrection";
 
 function EventCard({ event, showDescription }) {
-    const [, month, day] = event.startDate.split("-");
+    const [, month, day] = event.startDate != null ? event.startDate.split("-") : "";
     const monthText = new Date(2000, month - 1).toLocaleString("en-GB", { month: "short" });
     return ( 
         <>
@@ -20,7 +20,7 @@ function EventCard({ event, showDescription }) {
                 <div className={styles.box2}>
                     <h5 className={styles.title}>{event.title}</h5>
                     <h5 className={styles.textBold}>{event.address}</h5>
-                    <h5 className={styles.text}>{event.area} {event.startTime.slice(0, 5)}</h5>
+                    <h5 className={styles.text}>{event.area} {event.startTime != null ? event.startTime.slice(0, 5) : ""}</h5>
                 </div>
             </div>
             <Arrow name={styles.turn} click={showDescription} />

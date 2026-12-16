@@ -5,13 +5,13 @@ import MainCategories from "../main-category/main-categories";
 
 function MainCategoryPicker({mainCategory, setMainCategory, urlBuilder}) {
 
-    function handleClick(value) {
-        setMainCategory(mainCategory === value ? null : value);
-        urlBuilder.setMainCategory(mainCategory === value ? null : value);
+  function handleClick(value) {
+    const chosen = mainCategory === value ? null : value; 
+        setMainCategory(chosen);
+        urlBuilder.setMainCategory(chosen);
     }
     
     const category = mainCategories.find((c) => c.value === mainCategory)?.label;
-
 
     return (
         <section className={styles.filterSection}>
@@ -23,7 +23,7 @@ function MainCategoryPicker({mainCategory, setMainCategory, urlBuilder}) {
 
                 <fieldset className={styles.categoryGrid}>
             <legend className={styles.visuallyHidden}>Categories</legend>
-            <MainCategories mainCategories={mainCategories} handleClick={handleClick} mainCategory={mainCategories}/>            
+            <MainCategories mainCategories={mainCategories} handleClick={handleClick} mainCategory={mainCategory}/>            
         </fieldset>
             </details>
         </section>

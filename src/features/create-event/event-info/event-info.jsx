@@ -3,7 +3,19 @@ import EventInput from "../../../components/event-input/event-input";
 import AutoCheckoutAddress from "../../adress-input/autoCheckoutAddress";
 import MainCategories from "../../../components/main-category/main-categories";
 import { mainCategories } from "../../../util/data/mainCategories";
+import { useState } from "react";
+import SubCategories from "../../sub-categories/sub-categories";
+
 function EventInfo() {
+    const [mainCategory, setMainCategory] = useState(null);
+    const [address, setAddress] = useState(null);
+    const [zip, setZip] = useState(null);
+    const [city, setCity] = useState(null);
+    const [selectedSubCategory, setSelectedSubCategory] = useState(null);
+
+    function handleCategoryClick(value) {
+        setMainCategory(mainCategory === value ? null : value);
+    }
 
     return ( 
         <>
@@ -29,7 +41,7 @@ function EventInfo() {
                 <h2 className={styles.cardTitle}>Location</h2>
                 <div className={styles.grid}>
                     <label className={styles.label}>
-                        <AutoCheckoutAddress/>
+                        <AutoCheckoutAddress setAddress={setAddress} zip={zip} setZip={setZip} city={city} setCity={setCity} />
                     </label>
                 </div>
             </section>
@@ -37,8 +49,9 @@ function EventInfo() {
             <section className={styles.card}>
                 <h2 className={styles.cardTitle}>Category</h2>
                 <div className={styles.categoryGrid}>
-                    <MainCategories mainCategories={mainCategories} handleClick={"hej"} mainCategory={"hej"} />
+                    <MainCategories mainCategories={mainCategories} handleClick={handleCategoryClick} mainCategory={mainCategory} />
                 </div>
+                <SubCategories setSelectedSubCategory={setSelectedSubCategory} selectedSubCategory={selectedSubCategory} mainCategory={mainCategory} />
             </section>
         </>
      );

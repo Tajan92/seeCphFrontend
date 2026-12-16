@@ -38,7 +38,6 @@ function AddressFetch({ onSelect }) {
         setQ(results.tekst);
         setResults([]);
     }
-    console.log(results.map((r) => `${r.type} → ${r.data.id}`));
     return (
         <div className={styles.wrapper} onBlur={(e) => {if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);}}>
         <input
@@ -49,6 +48,7 @@ function AddressFetch({ onSelect }) {
             placeholder="Search address"
             autoComplete="off"
         />
+            
         {open && results.length > 0 && (
             <ul className={styles.list}>
                 {results.map((result) => (

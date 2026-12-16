@@ -27,14 +27,12 @@
   border-color: var(--color-border-strong, #383838);
 }
 
-/* Selected */
 .category input:checked + .tile {
   border-color: var(--color-purple, #C8A2FF);
   background: rgba(200, 162, 255, 0.14);
   color: var(--color-purple, #C8A2FF);
 }
 
-/* Keyboard focus */
 .category input:focus-visible + .tile {
   outline: 2px solid var(--color-purple, #C8A2FF);
   outline-offset: 2px;

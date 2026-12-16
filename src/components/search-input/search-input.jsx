@@ -5,7 +5,7 @@ function SearchInput({ urlBuilder }) {
     const [input, setInput] = useState(null);
 
     useEffect(() => {
-        const timer = setTimeout(() => urlBuilder.setSearch(input.trim()), 400);
+        const timer = setTimeout(() => urlBuilder.setSearch(input), 400);
         return () => clearTimeout(timer);
     }, [input]);
 

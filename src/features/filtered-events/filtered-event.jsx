@@ -9,6 +9,7 @@ function FilteredEvents({ listOfEvents, page, setPage, totalPages }) {
              <div className={styles.filteredEventBox}>
                 {listOfEvents.map((e) => (<EventBoxSmall event={e} key={e.id}/> ))}
             </div>
+            {listOfEvents.length <= 0 ? <h2 className={styles.noEvents}>No events found in this category</h2> : <></>}
             <PageShift page={page} setPage={setPage} totalPages={totalPages} />
         </>
      );

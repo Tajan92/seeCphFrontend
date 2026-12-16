@@ -2,7 +2,6 @@
   border-bottom: 1px solid #262626;
 }
 
-/* Header (same as the date filter) */
 .filterHeader {
   list-style: none;
   height: 56px;
@@ -20,7 +19,7 @@
 }
 
 .filterDetails {
-  interpolate-size: allow-keywords;   /* lets height animate to "auto" */
+  interpolate-size: allow-keywords;   
 }
 
 .filterDetails::details-content {
@@ -33,7 +32,6 @@
   height: auto;
 }
 
-/* Tile grid */
 .categoryGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -43,7 +41,6 @@
   border: 0;
 }
 
-/* Hides the checkbox but keeps it usable */
 .category input {
   position: absolute;
   opacity: 0;
@@ -61,7 +58,7 @@
   border-radius: 14px;
   border: 1.5px solid #262626;
   background: #141414;
-  color: #e5e5e5;
+  color: var(--color-muted);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.2;
@@ -73,14 +70,12 @@
   border-color: var(--color-border-strong, #383838);
 }
 
-/* Selected */
 .category input:checked + .tile {
   border-color: var(--color-purple, #C8A2FF);
   background: rgba(200, 162, 255, 0.14);
   color: var(--color-purple, #C8A2FF);
 }
 
-/* Keyboard focus */
 .category input:focus-visible + .tile {
   outline: 2px solid var(--color-purple, #C8A2FF);
   outline-offset: 2px;
