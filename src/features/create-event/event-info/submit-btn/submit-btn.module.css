@@ -1,0 +1,19 @@
+.btnBox{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.submitBtn{
+    border: 1.5px solid var(--color-purple);
+    border-radius: var(--radius-sm);
+    height: 44px;
+    width: 30%;
+    background: var(--color-bg);
+    color: var(--color-purple);
+    cursor: pointer;
+}
+
+.submitBtn:hover{
+    background: var(--color-purple-muted);
+}

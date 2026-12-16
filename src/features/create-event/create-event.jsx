@@ -3,7 +3,7 @@ import EventInfo from "./event-info/event-info";
 
 function CreateEvent() {
     return (
-        <form className={styles.page}>
+        <div className={styles.page}>
             <div className={styles.content}>
                 <div className={styles.intro}>
                     <h6 className={styles.title}>Create event</h6>
@@ -15,7 +15,7 @@ function CreateEvent() {
                     </div>
                 </div>  
             </div>
-        </form>
+        </div>
     );
 }
 

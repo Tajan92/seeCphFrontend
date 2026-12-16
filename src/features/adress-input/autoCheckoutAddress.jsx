@@ -2,18 +2,20 @@ import AddressFetch from "./address-fetch";
 import styles from "../create-event/event-info/event-info.module.css"
 
 
-function AutoCheckoutAddress(setAddress, zip, setZip, city, setCity) { 
+function AutoCheckoutAddress({ setAddress, zip, setZip, city, setCity }) { 
   return (
     <>
-        <AddressFetch
+          <AddressFetch 
             onSelect={(addr) => {
-                setAddress(`${addr.data.vejnavn} ${addr.data.husnr}, ${addr.data.etage}, ${addr.data.dør}`)
-                setZip(addr.data.postnr);
-                setCity(addr.data.postnrnavn);
-        }}
+                const d = addr.data;
+                const floorAndDoor = [d.etage, d.dør].filter(Boolean).join(" ");
+                setAddress(floorAndDoor ? `${d.vejnavn} ${d.husnr}, ${floorAndDoor}` : `${d.vejnavn} ${d.husnr}`);
+                setZip(d.postnr);
+                setCity(d.postnrnavn);
+            }}
         />
-        <input className={styles.input} value={zip} readOnly placeholder="Post code" />
-        <input className={styles.input} value={city} readOnly placeholder="City" />
+        <input className={styles.input} value={zip ?? ""} readOnly placeholder="Post code" />
+        <input className={styles.input} value={city ?? ""} readOnly placeholder="City" />
     </>
   );
 }

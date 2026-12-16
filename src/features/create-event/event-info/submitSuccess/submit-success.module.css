@@ -1,0 +1,18 @@
+.successBox{
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+.success, .failure{
+    font-size: 16px;
+}
+
+.success{
+    color: rgb(184, 230, 184);
+}
+
+.failure{
+    color: rgb(209, 146, 146);
+}

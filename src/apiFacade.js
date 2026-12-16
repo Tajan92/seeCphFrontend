@@ -1,13 +1,6 @@
 
 import { fetchData } from "./util/fetch"
 
-function handleHttpErrors(res) {
-if (!res.ok) {
-  return Promise.reject({ status: res.status, fullError: res.json() })
-}
-return res.json()
-}
-
 const setToken = (token) => {
     localStorage.setItem('jwtToken', token)
   }

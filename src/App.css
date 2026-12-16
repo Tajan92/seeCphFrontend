@@ -18,7 +18,8 @@ body{
   --color-muted: #A1A1A1;                 
 
   /* Accent */
-  --color-purple: #C8A2FF;                
+  --color-purple: #C8A2FF;  
+  --color-purple-muted:#342a41;             
   --color-red: #800020;
   --color-light-red: #AA4A44;
 

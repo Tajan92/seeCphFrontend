@@ -9,7 +9,7 @@ function AddressFetch({ onSelect }) {
     const [results, setResults] = useState([]);
     const [selected, setSelected] = useState("");
     const [open, setOpen] = useState(false);
-
+    
     useEffect(() => {
         if (q.trim().length < 2 || q === selected) return;
         
@@ -37,13 +37,20 @@ function AddressFetch({ onSelect }) {
         setSelected(results.tekst);
         setQ(results.tekst);
         setResults([]);
+        setOpen(false);
     }
+
     return (
         <div className={styles.wrapper} onBlur={(e) => {if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);}}>
         <input
             className={inputStyles.input}
             value={q}
-                onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+                onChange={(e) => {
+                    const value = e.target.value;
+                    setQ(value);
+                    setOpen(true);
+                    if (value.trim().length < 2) setResults([]); 
+                }}
                 onFocus={() => setOpen(true)} 
             placeholder="Search address"
             autoComplete="off"
