@@ -20,6 +20,17 @@ const login = (email, password) => {
     return fetchData(URL, data => setToken(data.token), "POST", {email: email, password: password})
 }
 
+const getRole = () => {
+    const token = getToken();
+    if (!token) return null;
+
+    try {
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        return payload.role ?? null;
+    } catch {
+        return null;                               
+    }
+};
 
 
 const facade = {
@@ -28,7 +39,8 @@ const facade = {
     loggedIn,
     login,
     logout,
-    fetchData
+    fetchData,
+    getRole
 }
 
 export default facade;

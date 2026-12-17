@@ -3,17 +3,21 @@ import facade from "../../apiFacade.js";
 import LogIn from "./login.jsx";
 import { Link } from "react-router";
 
-function LoginMaster() {
+function LoginMaster({setRole}) {
     const [loggedIn, setLoggedIn] = useState(facade.loggedIn());
 
     const logout = () => {
         facade.logout();
         setLoggedIn(false);
+        setRole(null);
     };
 
     const login = (email, password) => {
         return facade.login(email, password)
-            .then(() => setLoggedIn(true));
+            .then(() => {
+                setLoggedIn(true);
+                setRole(facade.getRole());
+            });
     };
 
     return (

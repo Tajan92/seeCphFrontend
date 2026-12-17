@@ -6,7 +6,9 @@ import Layout from "./pages/layout/layout";
 import Register from "./pages/register";
 import LastCall from "./pages/last-call";
 import Admin from "./pages/admin";
+import Organizer from "./pages/organizer";
 import ScrollToTop from "./components/scroll-to-top/scroll-to-top";
+import PrivateRoutes from "./util/privateRoutes";
 import './App.css'
 
  
@@ -22,7 +24,12 @@ function App() {
             <Route path="/about" element={<About />}/>
             <Route path="/register" element={<Register />} />
             <Route path="/last-call" element={<LastCall />} />
-            <Route path="/admin" element={<Admin/>} />
+            <Route element={<PrivateRoutes role="ADMIN"/>} >
+              <Route path="/admin" element={<Admin />} />
+            </Route>
+            <Route element={<PrivateRoutes role="ORGANIZER" />}>
+              <Route path="/organizer" element={<Organizer/>} />
+            </Route>
           </Route>
         </Routes>
       </BrowserRouter>
