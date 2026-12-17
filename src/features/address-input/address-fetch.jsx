@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import inputStyles from "../create-event/event-info/event-info.module.css";
+import inputStyles from "../event-info/event-info.module.css";
 import styles from "./address-input.module.css";
 
 const PUB_KEY = import.meta.env.VITE_API_DWA;
 
-function AddressFetch({ onSelect }) {
-    const [q, setQ] = useState("");
+function AddressFetch({ onSelect, address }) {
+    const [q, setQ] = useState(address ?? "");
     const [results, setResults] = useState([]);
-    const [selected, setSelected] = useState("");
+    const [selected, setSelected] = useState(address ?? "");
     const [open, setOpen] = useState(false);
     
     useEffect(() => {

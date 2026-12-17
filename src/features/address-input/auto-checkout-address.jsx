@@ -1,11 +1,12 @@
 import AddressFetch from "./address-fetch";
-import styles from "../create-event/event-info/event-info.module.css"
+import styles from "../event-info/event-info.module.css"
 
 
-function AutoCheckoutAddress({ setAddress, zip, setZip, city, setCity }) { 
+function AutoCheckoutAddress({ setAddress, zip, setZip, city, setCity, address}) { 
   return (
     <>
-          <AddressFetch 
+      <AddressFetch 
+            address={address}
             onSelect={(addr) => {
                 const d = addr.data;
                 const floorAndDoor = [d.etage, d.dør].filter(Boolean).join(" ");

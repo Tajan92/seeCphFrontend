@@ -1,9 +1,9 @@
 import styles from "./submit-btn.module.css";
 
-function SubmitBtn() {
+function SubmitBtn({submitText}) {
     return ( 
         <div className={styles.btnBox}>
-            <button form="create-event" className={styles.submitBtn} type="submit" >Create Event</button>
+            <button className={styles.submitBtn} type="submit" >{submitText}</button>
         </div>
      );
 }

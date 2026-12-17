@@ -1,8 +1,8 @@
 export const AdminPages = {
     CREATE_EVENT: "Create Event",
-    EVENT_CONTROL: "Event control",
+    EVENT_CONTROL: "My events",
     CREATE_ADVERT: "Create advert",
-    ADDVERT_CONTROL: "Addvert control",
-    ORGANIZER_CONTROL: "Organizer control",
-    USER_CONTROL: "User control"
+    ADDVERT_CONTROL: "My addverts",
+    ORGANIZER_CONTROL: "Organizers",
+    USER_CONTROL: "Users"
 };

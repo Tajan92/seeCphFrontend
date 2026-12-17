@@ -1,19 +1,21 @@
 import styles from "./create-event.module.css";
-import EventInfo from "./event-info/event-info";
+import EventInfo from "../event-info/event-info";
+import { fetchData } from "../../util/fetch";
+import facade from "../../apiFacade";
 
 function CreateEvent() {
+
+    const createEvent = (eventData) =>
+        fetchData("/events", () => {}, "POST", eventData, facade.getToken());
+
     return (
         <div className={styles.page}>
             <div className={styles.content}>
                 <div className={styles.intro}>
-                    <h6 className={styles.title}>Create event</h6>
-                    <p className={styles.subtitle}>Fill in the details. The preview on the right shows how your event appears on seeCph.</p>
+                    <h1 className={styles.title}>Create event</h1>
+                    <p className={styles.subtitle}>Fill in the details about your event.</p>
                 </div>
-                <div className={styles.columns}>
-                    <div className={styles.form}>
-                        <EventInfo />
-                    </div>
-                </div>  
+                <EventInfo submitText="Create event" onSubmit={createEvent} />
             </div>
         </div>
     );

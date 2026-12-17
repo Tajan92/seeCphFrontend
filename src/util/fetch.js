@@ -24,7 +24,7 @@ export function fetchData(url, callback, method = 'GET', body, token) {
             if (err.status) {
                 console.log(`Error ${err.status}: ${err.error ?? 'Unknown error'}`);
             } else {
-                console.log('Network error');
+                console.log('Network error',err);
             }
             throw err;
         });

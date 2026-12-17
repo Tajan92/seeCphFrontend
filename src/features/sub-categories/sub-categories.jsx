@@ -7,10 +7,7 @@ function SubCategories({ setSelectedSubCategory, selectedSubCategory, mainCatego
     const [activeCategories, setActiveCategories] = useState([]);
 
     useEffect(() => {
-        if (!mainCategory) {
-            setSelectedSubCategory(null);
-            return;
-        };
+        if (!mainCategory) return;
         fetchData(`/events/main-categories/${mainCategory}/categories?all=true`, (data) => setActiveCategories(data), "GET");
     }, [mainCategory, setSelectedSubCategory]);
 
