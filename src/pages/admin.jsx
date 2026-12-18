@@ -1,5 +1,5 @@
 import SecondarySetup from "../components/secondary-setup/secondary-setup";
-import AdminLeft from "../features/admin-left/admin-left";
+import AdminLeft from "../features/admin/admin-nav/admin-left";
 import PageHandler from "../features/admin/page-handler/page-handler";
 import { useState } from "react";
 import { AdminPages } from "../util/data/adminPages";

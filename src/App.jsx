@@ -1,14 +1,14 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import Frontpage from './pages/frontpage';
 import About from './pages/about';
-import FindEvents from './pages/findEvents';
-import Layout from "./pages/layout/layout";
+import FindEvents from './pages/find-events.jsx';
+import Layout from "./layout/layout";
 import Register from "./pages/register";
 import LastCall from "./pages/last-call";
 import Admin from "./pages/admin";
 import Organizer from "./pages/organizer";
 import ScrollToTop from "./components/scroll-to-top/scroll-to-top";
-import PrivateRoutes from "./util/privateRoutes";
+import PrivateRoutes from "./components/private-routes/private-routes.jsx";
 import './App.css'
 
  

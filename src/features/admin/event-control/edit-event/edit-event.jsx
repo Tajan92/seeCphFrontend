@@ -1,6 +1,6 @@
-import EventInfo from "../../../event-info/event-info";
-import { fetchData } from "../../../../util/fetch";
-import facade from "../../../../apiFacade";
+import EventInfo from "../../../event-form/event-info/event-info";
+import { fetchData } from "../../../../util/api/fetch.js";
+import facade from "../../../../util/api/apiFacade.js";
 import styles from "../../../create-event/create-event.module.css"
 
 function EditEvent({event, setEvent}) {

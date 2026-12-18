@@ -1,8 +1,8 @@
 import styles from "./event-control.module.css"
 import { useState, useEffect } from "react";
-import { fetchData } from "../../../util/fetch";
-import facade from "../../../apiFacade";
-import FilteredEvents from "../../filtered-events/filtered-event";
+import { fetchData } from "../../../util/api/fetch.js";
+import facade from "../../../util/api/apiFacade.js";
+import FilteredEvents from "../../events/filtered-events/filtered-event";
 import EditEvent from "./edit-event/edit-event";
 
 function EventControl() {

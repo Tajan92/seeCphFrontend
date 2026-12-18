@@ -1,4 +1,4 @@
-import styles from "../../features/event-info/event-info.module.css"
+import styles from "../../features/event-form/event-info/event-info.module.css"
 
 function EventInput({ title, type, name, className, placeholder, hint, value, setValue }) {
     return ( 

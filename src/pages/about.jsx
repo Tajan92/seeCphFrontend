@@ -1,6 +1,6 @@
 import SecondarySetup from "../components/secondary-setup/secondary-setup";
-import AboutInfo from "../features/about-content/about-info/about-info";
-import AboutNav from "../features/about-content/about-nav/about-nav";
+import AboutInfo from "../features/about/about-info/about-info";
+import AboutNav from "../features/about/about-nav/about-nav";
 
 function About() {
     return ( 

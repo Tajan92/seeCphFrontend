@@ -1,8 +1,8 @@
 import SecondarySetup from "../components/secondary-setup/secondary-setup";
 import LastCallLeft from "../features/last-call/last-call-left/last-call-left";
-import FilteredEvents from "../features/filtered-events/filtered-event";
+import FilteredEvents from "../features/events/filtered-events/filtered-event";
 import { useState, useEffect } from "react";
-import { fetchData } from "../util/fetch";
+import { fetchData } from "../util/api/fetch.js";
 import { getToday, toYearMonthDay } from "../util/dates";
 
 function LastCall() {

@@ -1,7 +1,7 @@
 import styles from "./create-event.module.css";
-import EventInfo from "../event-info/event-info";
-import { fetchData } from "../../util/fetch";
-import facade from "../../apiFacade";
+import EventInfo from "../event-form/event-info/event-info";
+import { fetchData } from "../../util/api/fetch.js";
+import facade from "../../util/api/apiFacade.js";
 
 function CreateEvent() {
 

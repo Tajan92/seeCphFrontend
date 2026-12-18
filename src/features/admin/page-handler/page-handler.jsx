@@ -2,7 +2,7 @@ import CreateEvent from "../../create-event/create-event";
 import EventControl from "../event-control/event-control";
 import CreateAdvert from "../../create-advert/create-advert";
 import AdvertControl from "../advert-control/advert-control";
-import OrganizerControl from "../organizerControl/organizer-control";
+import OrganizerControl from "../organizer-control/organizer-control";
 import UserControl from "../user-control/user-control";
 import { AdminPages } from "../../../util/data/adminPages";
 
