@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { fetchData } from "../../../util/api/fetch.js";
 import facade from "../../../util/api/apiFacade.js";
 import FilteredEvents from "../../events/filtered-events/filtered-event";
-import EditEvent from "./edit-event/edit-event";
+import EditEvent from "../../edit-event/edit-event";
 
 function EventControl() {
     const [events, setEvents] = useState([])

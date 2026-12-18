@@ -1,7 +1,7 @@
-import EventInfo from "../../../event-form/event-info/event-info";
-import { fetchData } from "../../../../util/api/fetch.js";
-import facade from "../../../../util/api/apiFacade.js";
-import DeleteBtn from "../../../../components/delete-btn/delete-btn.jsx";
+import EventInfo from "../event-form/event-info/event-info.jsx";
+import { fetchData } from "../../util/api/fetch.js";
+import facade from "../../util/api/apiFacade.js";
+import DeleteBtn from "../../components/delete-btn/delete-btn.jsx";
 import styles from "./edit-event.module.css";
 
 function EditEvent({ event, setEvent }) {
