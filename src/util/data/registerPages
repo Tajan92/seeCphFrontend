@@ -1,0 +1,4 @@
+export const RegisterPages = {
+    REGISTER_USER: "Register as user",
+    REGISTER_ORGANIZER: "Register as organizer"
+};

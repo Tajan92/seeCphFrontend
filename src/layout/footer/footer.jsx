@@ -12,24 +12,21 @@ function Footer() {
                 </div>
                 <div className={styles.box2}>
                     <h4>Explore</h4>
-                    <Link className={styles.link}>Find events</Link>
-                    <Link className={styles.link}>Last call</Link>
-                    <Link className={styles.link}>Music</Link>
-                    <Link className={styles.link}>Comedy</Link>
-                    <Link className={styles.link}>Theatre</Link>
+                    <Link to="/find-events" className={styles.link}>Find events</Link>
+                    <Link to="/last-call" className={styles.link}>Last call</Link>
                 </div>
                 <div className={styles.box3}>
                     <h4>For organizers</h4>
-                    <Link className={styles.link}>List your events</Link>
-                    <Link className={styles.link}>Register your organization</Link>
+                    <Link to="/about#organizers" className={styles.link}>Who can be an organizer?</Link>
+                    <Link to="/register" className={styles.link}>Register your organization</Link>
                 </div>                
                 <div className={styles.box4}>
                     <h4>About</h4>
-                    <Link className={styles.link}>Our story</Link>
-                    <Link className={styles.link}>How it works?</Link>
-                    <Link className={styles.link}>Organizer</Link>
-                    <Link className={styles.link}>FAQ</Link>
-                    <Link className={styles.link}>Contact</Link>
+                    <Link to="/about#our-story" className={styles.link}>Our story</Link>
+                    <Link to="/about#how" className={styles.link}>How it works?</Link>
+                    <Link to="/about#organizers" className={styles.link}>Organizer</Link>
+                    <Link to="/about#faq" className={styles.link}>FAQ</Link>
+                    <Link to="/about#contact" className={styles.link}>Contact</Link>
                 </div>              
             </div>
             <div className={styles.footerunderbox}>
