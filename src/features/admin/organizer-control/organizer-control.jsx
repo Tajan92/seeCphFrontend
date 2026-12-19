@@ -3,12 +3,14 @@ import styles from "./organizer-control.module.css";
 import { fetchData } from "../../../util/api/fetch";
 import facade from "../../../util/api/apiFacade";
 import EditOrganizerEvents from "./edit-organizer-events/edit-organizer-events";
-import DeleteBtn from "../../../components/delete-btn/delete-btn";
+import UserInfoTable from "../../user-info-table/user-info-table";
 
 function OrganizerControl() {
     const [activeOrganizers, setActiveOrganizers] = useState([]);
     const [pendingOrganizers, setPendingOrganizers] = useState([]);
     const [selectedId, setSelectedId] = useState("");
+    const [errorMessageStatus, setErrorMessageStatus] = useState("");
+    const [errorMessageDelete, setErrorMessageDelete] = useState("");
 
     useEffect(() => {
         fetchData("/users/organizers?status=ACTIVE", (data) => setActiveOrganizers(data ?? []), "GET", null, facade.getToken())
@@ -21,17 +23,27 @@ function OrganizerControl() {
         .find((organizer) => organizer.id == selectedId);
 
     
-    const deleteOrganizer = (organizer) => {
-    if (!confirm(`Delete "${organizer.organizerName}"? This can't be undone.`)) return;
-    const id = organizer.id;
+    const deleteUser = (user) => {
+    if (!confirm(`Delete "${user.organizerName}"? This can't be undone.`)) return;
 
-    fetchData(`/users/${id}`, () => {}, "DELETE", null, facade.getToken())
+    fetchData(`/users/${user.id}`, () => {}, "DELETE", null, facade.getToken())
         .then(() => {
-            setActiveOrganizers((list) => list.filter((o) => o?.id !== id));
-            setPendingOrganizers((list) => list.filter((o) => o?.id !== id));
+            setActiveOrganizers((list) => list.filter((o) => o?.id !== user.id));
+            setPendingOrganizers((list) => list.filter((o) => o?.id !== user.id));
             setSelectedId("");
         })
-        .catch((err) => console.error("Deleting organizer failed:", err));
+        .catch((err) => setErrorMessageDelete(err.error ?? "An error occured under deletion, try again"));
+    };
+
+    const changeToActive = (organizer) => {
+        fetchData(
+            `/users/${organizer.id}/status`,
+            (updated) => {
+                setPendingOrganizers((list) => list.filter((o) => o.id !== organizer.id));
+                setActiveOrganizers((list) => [...list, updated]);
+            },
+            "PUT", { status: "ACTIVE" }, facade.getToken())
+            .catch((err) => setErrorMessageStatus(err.error ?? "Could not change status"));
     };
 
     return (
@@ -60,48 +72,16 @@ function OrganizerControl() {
                     </label>
                 </div>
             </section>
-
-            <section className={styles.card}>
-                
-                <h2 className={styles.cardTitle}>Info</h2>
-                {selected ? (
+            
+            <UserInfoTable selected={selected} errorMessageDelete={errorMessageDelete} errorMessageStatus={errorMessageStatus} deleteUser={deleteUser} changeToActive={changeToActive}/>
+            
+            <section className={styles.showBox}>
+                {selected?.status === "ACTIVE" && (
                     <>
-                    <div className={styles.deletePosition}>
-                    <DeleteBtn onClick={() => deleteOrganizer(selected)} />
-                </div>
-                    <table className={styles.infoTable}>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Organization</th>
-                                <td>{selected.organizerName}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Contact name</th>
-                                <td>{selected.name}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Email</th>
-                                <td><a href={`mailto:${selected.email}`}>{selected.email}</a></td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Phone</th>
-                                <td>{selected.phone}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Status</th>
-                                <td>{selected.status}</td>
-                            </tr>
-                        </tbody>
-                        </table>
-                        </>
-                ) : (
-                    <p>Choose an organizer to see their info.</p>
+                        <h2 className={styles.cardTitle}>Events</h2>
+                        <EditOrganizerEvents key={selected.id} selected={selected} />
+                    </>
                 )}
-            </section>
-
-            <section>
-                <h2 className={styles.cardTitle}>Events</h2>
-                {selected ? <EditOrganizerEvents selected={selected} /> : <></>}
             </section>
         </div>
     );

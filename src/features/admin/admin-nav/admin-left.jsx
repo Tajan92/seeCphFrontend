@@ -11,6 +11,7 @@ function AdminLeft({setPage}) {
         setSelected(page);
         setPage(page)
     }
+    
     const color = (name) => selected === name ? purple : muted;
     return ( 
         <>
