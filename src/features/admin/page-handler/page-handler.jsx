@@ -4,17 +4,17 @@ import CreateAdvert from "../../create-advert/create-advert";
 import AdvertControl from "../advert-control/advert-control";
 import OrganizerControl from "../organizer-control/organizer-control";
 import UserControl from "../user-control/user-control";
-import { AdminPages } from "../../../util/data/adminPages";
+import { UserPages } from "../../../util/data/userPages.js";
 
 function PageHandler({ page }) {
 
     const pages = [
-    { value: AdminPages.CREATE_EVENT, render: <CreateEvent /> },
-    { value: AdminPages.EVENT_CONTROL, render: <EventControl /> },
-    { value: AdminPages.CREATE_ADVERT, render: <CreateAdvert /> },
-    { value: AdminPages.ADDVERT_CONTROL, render: <AdvertControl /> },
-    { value: AdminPages.ORGANIZER_CONTROL, render: <OrganizerControl /> },
-    { value: AdminPages.USER_CONTROL, render: <UserControl /> },
+    { value: UserPages.CREATE_EVENT, render: <CreateEvent /> },
+    { value: UserPages.EVENT_CONTROL, render: <EventControl /> },
+    { value: UserPages.CREATE_ADVERT, render: <CreateAdvert /> },
+    { value: UserPages.ADVERT_CONTROL, render: <AdvertControl /> },
+    { value: UserPages.ORGANIZER_CONTROL, render: <OrganizerControl /> },
+    { value: UserPages.USER_CONTROL, render: <UserControl /> },
 ];
     const findPage = pages.find((p) => p.value === page)?.render ?? pages[0].render;
 

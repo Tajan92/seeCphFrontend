@@ -1,14 +1,14 @@
 import SecondarySetup from "../components/secondary-setup/secondary-setup";
-import AdminLeft from "../features/admin/admin-nav/admin-left";
+import AdminNav from "../features/admin/admin-nav/admin-nav.jsx";
 import PageHandler from "../features/admin/page-handler/page-handler";
 import { useState } from "react";
-import { AdminPages } from "../util/data/adminPages";
+import { UserPages } from "../util/data/userPages.js";
 
 function Admin() {
-    const [page, setPage] = useState(AdminPages.CREATE_EVENT);
+    const [page, setPage] = useState(UserPages.CREATE_EVENT);
     return ( 
         <>
-            <SecondarySetup box1={<AdminLeft page={page} setPage={setPage} />} box2={<PageHandler page={page}/> } />
+            <SecondarySetup box1={<AdminNav page={page} setPage={setPage} />} box2={<PageHandler page={page}/> } />
         </>
      );
 }

@@ -2,7 +2,7 @@ import NavButton from "../../../components/nav-button/nav-button";
 import { useState } from "react";
 
 function OrganizerNav({ page }) {
-  const [selected, setSelected] = useState(AdminPages.CREATE_EVENT);
+  const [selected, setSelected] = useState(UserPages.CREATE_EVENT);
     const purple = "var(--color-purple)";
     const muted = "var(--color-muted)";
 
@@ -13,8 +13,8 @@ function OrganizerNav({ page }) {
     const color = (name) => selected === name ? purple : muted;
     return ( 
         <>
-            <NavButton innertext={AdminPages.CREATE_EVENT} click={() => pageShifter(AdminPages.CREATE_EVENT)} fontColor={color(AdminPages.CREATE_EVENT)} />
-            <NavButton innertext={AdminPages.EVENT_CONTROL} click={() => pageShifter(AdminPages.EVENT_CONTROL)} fontColor={color(AdminPages.EVENT_CONTROL)} />
+            <NavButton innertext={UserPages.CREATE_EVENT} click={() => pageShifter(UserPages.CREATE_EVENT)} fontColor={color(UserPages.CREATE_EVENT)} />
+            <NavButton innertext={UserPages.EVENT_CONTROL} click={() => pageShifter(UserPages.EVENT_CONTROL)} fontColor={color(UserPages.EVENT_CONTROL)} />
         </>
      );
 }
