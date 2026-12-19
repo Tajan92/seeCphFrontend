@@ -7,6 +7,7 @@ import Register from "./pages/register";
 import LastCall from "./pages/last-call";
 import Admin from "./pages/admin";
 import Organizer from "./pages/organizer";
+import User from "./pages/user.jsx";
 import ScrollToTop from "./components/scroll-to-top/scroll-to-top";
 import PrivateRoutes from "./components/private-routes/private-routes.jsx";
 import './App.css'
@@ -29,6 +30,9 @@ function App() {
             </Route>
             <Route element={<PrivateRoutes role="ORGANIZER" />}>
               <Route path="/organizer" element={<Organizer/>} />
+            </Route>
+            <Route element={<PrivateRoutes role="ATTENDEE" />}>
+              <Route path="/user" element={<User/>} />
             </Route>
           </Route>
         </Routes>

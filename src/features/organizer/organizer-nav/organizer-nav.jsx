@@ -1,7 +1,8 @@
 import NavButton from "../../../components/nav-button/nav-button";
 import { useState } from "react";
+import { UserPages } from "../../../util/data/userPages";
 
-function OrganizerNav({ page }) {
+function OrganizerNav({ setPage }) {
   const [selected, setSelected] = useState(UserPages.CREATE_EVENT);
     const purple = "var(--color-purple)";
     const muted = "var(--color-muted)";
@@ -19,4 +20,4 @@ function OrganizerNav({ page }) {
      );
 }
 
-export default OrganizerNav;{page}
+export default OrganizerNav;

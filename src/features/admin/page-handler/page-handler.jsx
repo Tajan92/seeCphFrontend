@@ -5,6 +5,7 @@ import AdvertControl from "../advert-control/advert-control";
 import OrganizerControl from "../organizer-control/organizer-control";
 import UserControl from "../user-control/user-control";
 import { UserPages } from "../../../util/data/userPages.js";
+import StarredEvents from "../../user/user-nav/starred-events/starred-events.jsx";
 
 function PageHandler({ page }) {
 
@@ -15,6 +16,7 @@ function PageHandler({ page }) {
     { value: UserPages.ADVERT_CONTROL, render: <AdvertControl /> },
     { value: UserPages.ORGANIZER_CONTROL, render: <OrganizerControl /> },
     { value: UserPages.USER_CONTROL, render: <UserControl /> },
+    { value: UserPages.USER_MY_PAGE, render: <StarredEvents/>},
 ];
     const findPage = pages.find((p) => p.value === page)?.render ?? pages[0].render;
 

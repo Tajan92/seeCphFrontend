@@ -16,7 +16,9 @@ function LastCall() {
  
     const url = `${chosenUrl}&pageSize=24&page=${page}`;
     useEffect(() => {              
-    fetchData(url,data => {setEvents(data.content);if (data.totalPages) setTotalPages(data.totalPages);},"GET").catch(() => {});}, [chosenUrl, page]);
+        fetchData(url, data => { setEvents(data.content ?? []); if (data.totalPages) setTotalPages(data.totalPages); }, "GET")
+            .catch(() => { });
+    }, [chosenUrl, page]);
 
     const changeFilter = (newUrl) => {
         setChosenUrl(newUrl);

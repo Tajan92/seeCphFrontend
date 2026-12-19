@@ -32,6 +32,17 @@ const getRole = () => {
     }
 };
 
+const getOrganizerName = () => {
+    const token = getToken();
+    if (!token) return null;
+
+    try {
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        return payload.organizerName ?? null;
+    } catch {
+        return null;
+    }
+}
 
 const facade = {
     setToken,
@@ -40,7 +51,8 @@ const facade = {
     login,
     logout,
     fetchData,
-    getRole
+    getRole,
+    getOrganizerName,
 }
 
 export default facade;
