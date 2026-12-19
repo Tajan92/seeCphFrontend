@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import styles from "./organizer-control.module.css";
 import { fetchData } from "../../../util/api/fetch";
 import facade from "../../../util/api/apiFacade";
+import EditOrganizerEvents from "./edit-organizer-events/edit-organizer-events";
+import DeleteBtn from "../../../components/delete-btn/delete-btn";
 
 function OrganizerControl() {
     const [activeOrganizers, setActiveOrganizers] = useState([]);
@@ -17,6 +19,20 @@ function OrganizerControl() {
 
     const selected = [...activeOrganizers, ...pendingOrganizers]
         .find((organizer) => organizer.id == selectedId);
+
+    
+    const deleteOrganizer = (organizer) => {
+    if (!confirm(`Delete "${organizer.organizerName}"? This can't be undone.`)) return;
+    const id = organizer.id;
+
+    fetchData(`/users/${id}`, () => {}, "DELETE", null, facade.getToken())
+        .then(() => {
+            setActiveOrganizers((list) => list.filter((o) => o?.id !== id));
+            setPendingOrganizers((list) => list.filter((o) => o?.id !== id));
+            setSelectedId("");
+        })
+        .catch((err) => console.error("Deleting organizer failed:", err));
+    };
 
     return (
         <div className={styles.wrapper}>
@@ -46,8 +62,13 @@ function OrganizerControl() {
             </section>
 
             <section className={styles.card}>
+                
                 <h2 className={styles.cardTitle}>Info</h2>
                 {selected ? (
+                    <>
+                    <div className={styles.deletePosition}>
+                    <DeleteBtn onClick={() => deleteOrganizer(selected)} />
+                </div>
                     <table className={styles.infoTable}>
                         <tbody>
                             <tr>
@@ -71,14 +92,16 @@ function OrganizerControl() {
                                 <td>{selected.status}</td>
                             </tr>
                         </tbody>
-                    </table>
+                        </table>
+                        </>
                 ) : (
                     <p>Choose an organizer to see their info.</p>
                 )}
             </section>
 
-            <section className={styles.card}>
+            <section>
                 <h2 className={styles.cardTitle}>Events</h2>
+                {selected ? <EditOrganizerEvents selected={selected} /> : <></>}
             </section>
         </div>
     );
