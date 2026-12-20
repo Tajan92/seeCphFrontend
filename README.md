@@ -1,19 +1,38 @@
-# React + Vite
+# seeCph – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+seeCph er en event side, hvor man kan finde events der foregår i København og omegn. Det er bliver hentet events fra diverse api'er og det er muligt for organizationer registrere sig og oprette events manuelt, det kræver dog en godkendelse af admin.
+Man kan finde frem til events gennem søgning i enten fritekst og / eller ved valg af diverse filtre. Som bruger er det muligt at oprette sig og makere events man finder interressant.
+Der er ingen salg gennem websiden, det er udelukkende henvisninger til siden eventet udbydes fra.
 
-Currently, two official plugins are available:
+Live: [cph.theisrud.dk](https://cph.theisrud.dk)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Hvad kan siden bruges til?
 
-## React Compiler
+**For alle besøgende**
+- Se udvalgte highlights på forsiden og søge hurtigt efter *hvad*, *hvornår* og *hvor*
+- Finde events med fritekstsøgning og filtre for kategori, underkategori, dato og område
+- *Last Call*: se hvad der sker i dag, i morgen, i weekenden eller de næste 7 dage
+- Vende et eventkort for at læse beskrivelsen og gå videre til billetsiden
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+**For brugere (attendees)**
+- Oprette en profil og logge ind
+- Stjernemarkere events og se dem samlet på sin egen side
+- **Mulighed for at slette egen konto er under udvikling.**
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+**For arrangører (organizers)**
+- Oprette, redigere og slette egne events
+- Oprette annoncer, så et event bliver fremhævet på forsiden
+- En arrangørprofil skal godkendes af en admin, før den kan bruges
+- **Mulighed for at slette egen konto er under udvikling.**
 
-## Expanding the ESLint configuration
+**For administratorer**
+- Godkende eller afvise nye arrangører
+- Administrere events, annoncer, arrangører og brugere
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Teknologi
+
+- React 19 med React Compiler, bygget med Vite
+- React Router til navigation
+- CSS Modules til styling
+- Data hentes fra seeCph REST API'et (Java/Javalin), og login sker med JWT
+- Adressesøgning via DAWA (Danmarks Adressers Web API)
