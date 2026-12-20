@@ -7,19 +7,34 @@
     top: 0;
     z-index: 100;
     width: 100%;
-    background: var(--color-bg);
+    background: #000;
 }
 
-nav{
+nav {
     display: flex;
-    align-items: flex-start;
-    align-self: stretch;
+    align-items: center;
     justify-content: space-between;
 
     width: 100%;
     padding: 1rem 5%;
-    background: var(--color-bg-glass);
     border-bottom: 2px solid var(--color-border-subtle);
+}
+
+/* Black at the top, dark and see-through once the page is scrolled (no JavaScript).
+   On .header-box, so the banner's margin and the nav dim together. */
+@supports (animation-timeline: scroll()) {
+    .header-box {
+        animation: nav-glass linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 80px;
+    }
+
+    @keyframes nav-glass {
+        to {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(12px);
+        }
+    }
 }
 
 .header-left{
@@ -50,7 +65,7 @@ nav{
 .header-right{
     display: flex;
     align-items: center;
-    gap: 17.719px;
+    gap: 15px;
 }
 
 .header-search{
@@ -60,8 +75,6 @@ nav{
     justify-content: center;
     align-items: center;
 }
-
-
 
 .header-links{
     text-decoration: none;
@@ -80,4 +93,3 @@ nav{
 .header-links:hover{
     color: var(--color-light);
 }
-

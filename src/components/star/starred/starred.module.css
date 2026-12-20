@@ -12,7 +12,7 @@
   background: var(--color-bg);
   cursor: pointer;
   transition: border-color 0.15s;
-  z-index: 200;
+  z-index: 99;
 }
 
 .button svg {
