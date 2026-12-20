@@ -7,12 +7,14 @@ import './event-highlight-slider.css'
 function EventHighlightSlider() {
     const [count, setCount] = useState(0);
     const [allHighlightedEvents, setAllHighlightedEvents] = useState([])
+    const [autoRun, setAutoRun] = useState(true);
     const total = allHighlightedEvents.length;
     useEffect(() => {
     fetchData(`/events/highlights`, data => setAllHighlightedEvents(data), "GET");
     }, []);
 
     const onTick = useEffectEvent(() => {
+        if (!autoRun) return;
         setCount((count + 3) % total);
     });
 
@@ -63,10 +65,10 @@ function EventHighlightSlider() {
                 </button>
             </div>
             <div className="slider-box">
-                <EventHighlightLarge event={one} key={ one.id } />
+                <EventHighlightLarge event={one} key={one.id} setAutoRun={setAutoRun} />
                 <div className="highlightboxes-small">
-                    <EventHighlightSmall color="#FFC94A" event={two} key={ two.id } />
-                    <EventHighlightSmall color="#C8A2FF" event={three} key={ three.id } />
+                    <EventHighlightSmall color="#FFC94A" event={two} key={ two.id } setAutoRun={setAutoRun}/>
+                    <EventHighlightSmall color="#C8A2FF" event={three} key={ three.id } setAutoRun={setAutoRun}/>
                 </div>
             </div>
         </div>

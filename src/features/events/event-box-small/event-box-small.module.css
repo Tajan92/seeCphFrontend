@@ -25,16 +25,15 @@
 
 
 .turned{
+    height: 100%;
     background: var(--color-purple);
-    aspect-ratio: 1 / 1;
     overflow: hidden;
 }
 
 .turnedInfo{
-    aspect-ratio: 1 / 1;
     overflow-y: auto; 
-    flex: 1;               /* takes the space left under the title */
-    min-height: 0;         /* allows it to be smaller than its content */
+    flex: 1;         
+    min-height: 0;        
 }
 
 .eventBox:hover {
